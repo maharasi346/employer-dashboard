@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+node_modules/
+uploads/
+*.log
+sess_*
+*.sql
+db.php
+php-responsive.err.log
+php-responsive.out.log
+php-server.err.log
+php-server.out.log
+socket-server.err.log
+socket-server.out.log
+*.zip

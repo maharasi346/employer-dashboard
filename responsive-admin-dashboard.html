@@ -1,0 +1,2750 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head><base href="http://127.0.0.1/sample/">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roriri Software Solutions Admin Dashboard</title>
+    <link rel="stylesheet" href="app.css?v=1779430843">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif; }
+        .employee-action-button,
+        .project-action-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.15rem;
+            height: 2.15rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.75rem;
+            background: #fff;
+            transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+        }
+        .employee-action-button:hover,
+        .project-action-button:hover {
+            background: #f8fafc;
+            box-shadow: 0 10px 20px rgba(15, 23, 42, .08);
+            transform: translateY(-1px);
+        }
+        .project-view-hero {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+            border: 1px solid #e0e7ff;
+            border-radius: 1rem;
+            background: linear-gradient(135deg, #f8fafc, #eef2ff);
+            padding: 1.25rem;
+        }
+        .project-view-icon {
+            display: inline-flex;
+            width: 2.7rem;
+            height: 2.7rem;
+            flex: 0 0 auto;
+            align-items: center;
+            justify-content: center;
+            border-radius: .8rem;
+            background: #4f46e5;
+            color: #fff;
+            box-shadow: 0 14px 24px rgba(79, 70, 229, .22);
+        }
+        .project-view-hero h4 {
+            overflow-wrap: anywhere;
+            line-height: 1.2;
+        }
+        .project-view-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: .85rem;
+        }
+        .project-view-item {
+            border: 1px solid #e2e8f0;
+            border-radius: .8rem;
+            background: #fff;
+            padding: .9rem 1rem;
+        }
+        .project-view-item span,
+        .project-view-panel span {
+            display: block;
+            margin-bottom: .35rem;
+            color: #64748b;
+            font-size: .72rem;
+            font-weight: 800;
+            letter-spacing: 0;
+            text-transform: uppercase;
+        }
+        .project-view-item strong,
+        .project-view-panel p {
+            color: #0f172a;
+            font-size: .95rem;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+        .project-view-panel {
+            border: 1px solid #e2e8f0;
+            border-radius: .8rem;
+            background: #fff;
+            padding: 1rem;
+        }
+        .project-view-panel p {
+            margin: 0;
+            color: #334155;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+        @media (max-width: 720px) {
+            .project-view-hero {
+                flex-direction: column;
+            }
+            .project-view-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .employee-status-form {
+            margin: 0;
+        }
+        .employee-status-select {
+            min-width: 6.75rem;
+            border: 1px solid #dbe4ef;
+            border-radius: .5rem;
+            padding: .45rem .7rem;
+            font-size: .78rem;
+            font-weight: 800;
+            outline: none;
+            transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+        }
+        .employee-status-select:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 2px rgba(99, 102, 241, .22);
+        }
+        .employee-status-select.is-active {
+            border-color: #a7f3d0;
+            background: #ecfdf5;
+            color: #047857;
+        }
+        .employee-status-select.is-inactive {
+            border-color: #fecdd3;
+            background: #fff1f2;
+            color: #be123c;
+        }
+        .employee-status-badge {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid #dbe4ef;
+            border-radius: .65rem;
+            padding: .48rem .75rem;
+            font-size: .78rem;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+        .employee-status-badge::before {
+            width: .45rem;
+            height: .45rem;
+            margin-right: .45rem;
+            border-radius: 9999px;
+            background: currentColor;
+            content: "";
+        }
+        .employee-status-badge.is-active {
+            border-color: #a7f3d0;
+            background: #ecfdf5;
+            color: #047857;
+        }
+        .employee-status-badge.is-inactive {
+            border-color: #fecdd3;
+            background: #fff1f2;
+            color: #be123c;
+        }
+        .sweet-confirm-backdrop {
+            background: rgba(15, 23, 42, .36);
+            backdrop-filter: blur(3px);
+        }
+        .sweet-confirm-card {
+            width: min(100%, 30rem);
+            overflow: hidden;
+            border: 1px solid rgba(226, 232, 240, .95);
+            border-radius: 1rem;
+            background: #fff;
+            box-shadow: 0 24px 60px rgba(15, 23, 42, .22);
+            animation: sweetPop .18s ease-out;
+        }
+        .sweet-confirm-bar {
+            height: .35rem;
+            background: linear-gradient(90deg, #e11d48, #fb7185);
+        }
+        .sweet-confirm-body {
+            display: flex;
+            gap: 1rem;
+            padding: 1.6rem 1.6rem 1.35rem;
+            text-align: left;
+        }
+        .sweet-confirm-icon {
+            display: inline-flex;
+            width: 3rem;
+            height: 3rem;
+            flex: 0 0 auto;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #fecdd3;
+            border-radius: .85rem;
+            background: #fff1f2;
+            color: #e11d48;
+        }
+        .sweet-confirm-title {
+            margin: 0;
+            color: var(--slate-900);
+            font-size: 1.15rem;
+            font-weight: 800;
+        }
+        .sweet-confirm-copy {
+            margin: .45rem 0 0;
+            color: var(--slate-500);
+            font-size: .9rem;
+            line-height: 1.55;
+        }
+        .sweet-confirm-name {
+            color: var(--slate-800);
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+        .sweet-confirm-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: .75rem;
+            border-top: 1px solid var(--slate-200);
+            background: var(--slate-50);
+            padding: 1rem 1.6rem;
+        }
+        .sweet-confirm-button {
+            min-width: 7rem;
+            border-radius: .65rem;
+            padding: .7rem 1rem;
+            font-size: .875rem;
+            font-weight: 800;
+            transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+        }
+        .sweet-confirm-button:hover {
+            transform: translateY(-1px);
+        }
+        .sweet-confirm-button.is-cancel {
+            border: 1px solid var(--slate-300);
+            background: #fff;
+            color: var(--slate-700);
+        }
+        .sweet-confirm-button.is-cancel:hover {
+            background: var(--slate-100);
+            border-color: var(--slate-400);
+        }
+        .sweet-confirm-button.is-danger {
+            border: 1px solid #be123c;
+            background: #e11d48;
+            color: #fff;
+            box-shadow: 0 12px 24px rgba(225, 29, 72, .22);
+        }
+        .sweet-confirm-button.is-danger:hover {
+            background: #be123c;
+            box-shadow: 0 14px 28px rgba(190, 18, 60, .26);
+        }
+        @keyframes sweetPop {
+            from { opacity: 0; transform: translateY(8px) scale(.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @media (max-width: 520px) {
+            .sweet-confirm-body {
+                flex-direction: column;
+                padding: 1.35rem;
+                text-align: center;
+            }
+            .sweet-confirm-icon {
+                margin: 0 auto;
+            }
+            .sweet-confirm-actions {
+                flex-direction: column-reverse;
+                padding: 1rem 1.35rem 1.35rem;
+            }
+            .sweet-confirm-button {
+                width: 100%;
+            }
+        }
+        .employee-profile-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+        }
+        .employee-profile-detail {
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: .75rem;
+        }
+        .employee-profile-detail-wide {
+            grid-column: 1 / -1;
+        }
+        .employee-profile-detail span {
+            display: block;
+            color: #475569;
+            font-size: .82rem;
+            font-weight: 700;
+        }
+        .employee-profile-detail strong {
+            display: block;
+            color: #0f172a;
+            font-size: .92rem;
+            margin-top: .35rem;
+            white-space: pre-line;
+            word-break: break-word;
+        }
+        @media (max-width: 720px) {
+            .employee-profile-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body class="admin-shell bg-white text-slate-800">
+    <div class="flex min-h-screen">
+        <aside class="app-sidebar hidden w-64 flex-col border-r border-slate-200 bg-white lg:flex">
+            <div class="sidebar-brand border-b border-slate-200">
+                <h1 class="sidebar-brand-logo">
+                    <img src="assets/logo (1).png" alt="Roriri Software Solutions" class="brand-logo brand-logo-sidebar">
+                </h1>
+                <p class="mt-1 text-xs text-slate-500">Admin Dashboard</p>
+            </div>
+
+            <nav class="flex-1 space-y-1 p-4">
+                <button data-view="dashboard" class="nav-button w-full rounded-lg px-4 py-3 text-left text-sm font-medium transition">
+                    <span class="inline-flex items-center gap-3"><i data-lucide="layout-dashboard" class="h-5 w-5"></i>Dashboard</span>
+                </button>
+                <button data-view="employees" class="nav-button w-full rounded-lg px-4 py-3 text-left text-sm font-medium transition">
+                    <span class="inline-flex items-center gap-3"><i data-lucide="users" class="h-5 w-5"></i>Employees</span>
+                </button>
+                <button data-view="projects" class="nav-button w-full rounded-lg px-4 py-3 text-left text-sm font-medium transition">
+                    <span class="inline-flex items-center gap-3"><i data-lucide="briefcase-business" class="h-5 w-5"></i>Projects</span>
+                </button>
+                <button data-view="assign" class="nav-button w-full rounded-lg px-4 py-3 text-left text-sm font-medium transition">
+                    <span class="inline-flex items-center gap-3"><i data-lucide="clipboard-check" class="h-5 w-5"></i>Project Assignment</span>
+                </button>
+            </nav>
+
+            <div class="border-t border-slate-200 p-4">
+                <a href="logout.php" class="inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition hover:text-indigo-600">
+                    <i data-lucide="log-out" class="h-4 w-4"></i>Logout
+                </a>
+            </div>
+        </aside>
+
+        <div class="app-content flex min-h-screen flex-1 flex-col">
+            <header class="app-header flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 bg-white px-4 py-4 sm:px-8">
+                <div>
+                    <h2 id="page-title" class="text-xl font-bold text-slate-800">Dashboard</h2>
+                    <p class="mt-0.5 text-sm text-slate-500">Welcome back, Gideom James Samuel S</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button type="button" data-open-modal="profile-modal" aria-haspopup="dialog" aria-controls="profile-modal" class="admin-profile-trigger">
+                        <span class="admin-profile-avatar"><img src="uploads/profile_photos/admin-1-401874b2c76379d2.png" alt="Gideom James Samuel S"></span>                        <span class="admin-profile-copy">
+                            <span class="admin-profile-name">Gideom James Samuel S</span>
+                            <span class="admin-profile-role"><i data-lucide="shield-check" class="h-4 w-4"></i>Administrator</span>
+                        </span>
+                        <span class="admin-profile-cue"><i data-lucide="user-round-cog" class="h-4 w-4"></i></span>
+                    </button>
+                    <a href="logout.php" class="rounded-lg p-2 text-slate-600 transition hover:bg-slate-100">
+                        <i data-lucide="log-out" class="h-5 w-5"></i>
+                    </a>
+                </div>
+            </header>
+
+            <nav class="mobile-view-nav" aria-label="Admin sections">
+                <button data-view="dashboard" class="nav-button rounded-lg px-4 py-2 text-sm font-medium transition">
+                    <span class="inline-flex items-center gap-2"><i data-lucide="layout-dashboard" class="h-4 w-4"></i>Dashboard</span>
+                </button>
+                <button data-view="employees" class="nav-button rounded-lg px-4 py-2 text-sm font-medium transition">
+                    <span class="inline-flex items-center gap-2"><i data-lucide="users" class="h-4 w-4"></i>Employees</span>
+                </button>
+                <button data-view="projects" class="nav-button rounded-lg px-4 py-2 text-sm font-medium transition">
+                    <span class="inline-flex items-center gap-2"><i data-lucide="briefcase-business" class="h-4 w-4"></i>Projects</span>
+                </button>
+                <button data-view="assign" class="nav-button rounded-lg px-4 py-2 text-sm font-medium transition">
+                    <span class="inline-flex items-center gap-2"><i data-lucide="clipboard-check" class="h-4 w-4"></i>Assignment</span>
+                </button>
+                <a href="logout.php" class="mobile-logout-link">
+                    <i data-lucide="log-out" class="h-4 w-4"></i>Logout
+                </a>
+            </nav>
+
+            <main class="flex-1 bg-slate-50 p-4 sm:p-8">
+                
+                <section id="dashboard-view" class="view-panel space-y-6">
+                    <div class="dashboard-report-filter">
+                        <nav class="dashboard-range-tabs" aria-label="Dashboard report range">
+                                                                                            <a href="admin_dashboard.php?view=dashboard&amp;range=overview" class="dashboard-range-tab is-active" aria-current="page">
+                                    <i data-lucide="layout-dashboard" class="h-4 w-4"></i>
+                                    Overview                                </a>
+                                                                                            <a href="admin_dashboard.php?view=dashboard&amp;range=weekly" class="dashboard-range-tab " >
+                                    <i data-lucide="calendar-days" class="h-4 w-4"></i>
+                                    Weekly                                </a>
+                                                                                            <a href="admin_dashboard.php?view=dashboard&amp;range=monthly&amp;month=2026-05" class="dashboard-range-tab " >
+                                    <i data-lucide="calendar-range" class="h-4 w-4"></i>
+                                    Monthly                                </a>
+                                                    </nav>
+                                            </div>
+
+                    <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+                        <article class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+                            <div class="mb-4 inline-flex rounded-lg bg-indigo-50 p-3 text-indigo-600"><i data-lucide="indian-rupee" class="h-6 w-6"></i></div>
+                            <h3 class="mb-1 text-sm font-medium text-slate-600">Total Project Value</h3>
+                            <p class="text-3xl font-bold text-slate-800">₹9,000,730,000</p>
+                        </article>
+                        <article class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+                            <div class="mb-4 inline-flex rounded-lg bg-blue-50 p-3 text-blue-600"><i data-lucide="users" class="h-6 w-6"></i></div>
+                            <h3 class="mb-1 text-sm font-medium text-slate-600">Total Employees</h3>
+                            <p class="text-3xl font-bold text-slate-800">2</p>
+                        </article>
+                        <article class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+                            <div class="mb-4 inline-flex rounded-lg bg-emerald-50 p-3 text-emerald-600"><i data-lucide="coins" class="h-6 w-6"></i></div>
+                            <h3 class="mb-1 text-sm font-medium text-slate-600">Total Coins</h3>
+                            <p class="text-3xl font-bold text-slate-800">1,080</p>
+                        </article>
+                        <article class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+                            <div class="mb-4 inline-flex rounded-lg bg-violet-50 p-3 text-violet-600"><i data-lucide="folder-open" class="h-6 w-6"></i></div>
+                            <h3 class="mb-1 text-sm font-medium text-slate-600">Total Projects</h3>
+                            <p class="text-3xl font-bold text-slate-800">2</p>
+                        </article>
+                    </div>
+
+                    <article class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+                        <h3 class="mb-4 text-lg font-semibold text-slate-800">Recent Activity</h3>
+                        <div class="space-y-3">
+                                                                                        <div class="flex items-start gap-3 rounded-lg p-3 transition hover:bg-slate-50">
+                                    <div class="mt-2 h-2 w-2 rounded-full bg-indigo-600"></div>
+                                    <div class="flex-1">
+                                        <p class="text-sm font-medium text-slate-800">New project assigned</p>
+                                        <p class="mt-0.5 text-xs text-slate-500">client-dashboard to bahi, Hasmath kathun</p>
+                                    </div>
+                                    <span class="text-xs text-slate-400">16 hours ago</span>
+                                </div>
+                                                            <div class="flex items-start gap-3 rounded-lg p-3 transition hover:bg-slate-50">
+                                    <div class="mt-2 h-2 w-2 rounded-full bg-indigo-600"></div>
+                                    <div class="flex-1">
+                                        <p class="text-sm font-medium text-slate-800">Project created</p>
+                                        <p class="mt-0.5 text-xs text-slate-500">client-dashboard</p>
+                                    </div>
+                                    <span class="text-xs text-slate-400">16 hours ago</span>
+                                </div>
+                                                            <div class="flex items-start gap-3 rounded-lg p-3 transition hover:bg-slate-50">
+                                    <div class="mt-2 h-2 w-2 rounded-full bg-indigo-600"></div>
+                                    <div class="flex-1">
+                                        <p class="text-sm font-medium text-slate-800">Employee added</p>
+                                        <p class="mt-0.5 text-xs text-slate-500">bahi joined the team</p>
+                                    </div>
+                                    <span class="text-xs text-slate-400">16 hours ago</span>
+                                </div>
+                                                            <div class="flex items-start gap-3 rounded-lg p-3 transition hover:bg-slate-50">
+                                    <div class="mt-2 h-2 w-2 rounded-full bg-indigo-600"></div>
+                                    <div class="flex-1">
+                                        <p class="text-sm font-medium text-slate-800">Project created</p>
+                                        <p class="mt-0.5 text-xs text-slate-500">ERP-Module</p>
+                                    </div>
+                                    <span class="text-xs text-slate-400">17 hours ago</span>
+                                </div>
+                                                            <div class="flex items-start gap-3 rounded-lg p-3 transition hover:bg-slate-50">
+                                    <div class="mt-2 h-2 w-2 rounded-full bg-indigo-600"></div>
+                                    <div class="flex-1">
+                                        <p class="text-sm font-medium text-slate-800">Employee added</p>
+                                        <p class="mt-0.5 text-xs text-slate-500">Hasmath kathun joined the team</p>
+                                    </div>
+                                    <span class="text-xs text-slate-400">17 hours ago</span>
+                                </div>
+                                                    </div>
+                    </article>
+                </section>
+
+                <section id="profile-view" class="view-panel">
+                    <div class="profile-shell">
+                        <article class="profile-hero border border-slate-200 bg-white shadow-sm">
+                            <label for="admin-profile-photo-input" class="avatar-upload-label" title="Update profile picture" aria-label="Update profile picture">
+                                <span class="profile-avatar"><img src="uploads/profile_photos/admin-1-401874b2c76379d2.png" alt="Gideom James Samuel S"></span>                                <span class="avatar-upload-cue" aria-hidden="true"><i data-lucide="camera" class="h-4 w-4"></i></span>
+                            </label>
+                            <div class="profile-main">
+                                <p class="text-sm font-medium text-indigo-600">Admin Profile</p>
+                                <h3 class="text-2xl font-bold text-slate-900">Gideom James Samuel S</h3>
+                                <p class="text-sm text-slate-500">@admin - Administrator</p>
+                            </div>
+                            <button type="button" data-open-modal="profile-modal" data-profile-open-mode="edit" class="profile-edit-button">
+                                <i data-lucide="square-pen" class="h-4 w-4"></i>Edit Profile
+                            </button>
+                        </article>
+
+                        <div class="profile-grid">
+                            <article class="profile-card border border-slate-200 bg-white shadow-sm">
+                                <div class="profile-card-header">
+                                    <div>
+                                        <h3 class="text-lg font-semibold text-slate-800">Personal Details</h3>
+                                        <p class="mt-1 text-sm text-slate-500">Admin contact and account identity.</p>
+                                    </div>
+                                    <i data-lucide="id-card" class="h-5 w-5 text-indigo-600"></i>
+                                </div>
+
+                                <div class="profile-detail-list">
+                                    <div class="profile-detail">
+                                        <span>Full Name</span>
+                                        <strong>Gideom James Samuel S</strong>
+                                    </div>
+                                    <div class="profile-detail">
+                                        <span>Username</span>
+                                        <strong>admin</strong>
+                                    </div>
+                                    <div class="profile-detail">
+                                        <span>Email</span>
+                                        <strong>gideom@roririsoft.com</strong>
+                                    </div>
+                                    <div class="profile-detail">
+                                        <span>Mobile</span>
+                                        <strong>8056244364</strong>
+                                    </div>
+                                    <div class="profile-detail profile-detail-wide">
+                                        <span>Address</span>
+                                        <strong>Not added</strong>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="profile-card border border-slate-200 bg-white shadow-sm">
+                                <div class="profile-card-header">
+                                    <div>
+                                        <h3 class="text-lg font-semibold text-slate-800">Account</h3>
+                                        <p class="mt-1 text-sm text-slate-500">Login and profile activity.</p>
+                                    </div>
+                                    <i data-lucide="shield-check" class="h-5 w-5 text-emerald-600"></i>
+                                </div>
+
+                                <div class="profile-stat-list">
+                                    <div class="profile-stat">
+                                        <span>Role</span>
+                                        <strong>Administrator</strong>
+                                    </div>
+                                    <div class="profile-stat">
+                                        <span>Created</span>
+                                        <strong>2026-05-15 01:21 PM</strong>
+                                    </div>
+                                    <div class="profile-stat">
+                                        <span>Last Updated</span>
+                                        <strong>2026-05-21 12:37 PM</strong>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="employees-view" class="view-panel">
+                    <article class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+                        <div class="flex flex-col gap-4 border-b border-slate-200 p-6 lg:flex-row lg:items-center lg:justify-between">
+                            <div class="employee-filter-controls flex w-full flex-col gap-3 lg:flex-row">
+                                <div class="employee-filter-search relative w-full">
+                                    <i data-lucide="search" class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></i>
+                                    <input id="employee-search" type="text" placeholder="Search employees..." class="w-full rounded-lg border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-4 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                                </div>
+                                <select id="employee-status-filter" class="employee-activity-select w-full rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500" aria-label="Filter employees by status">
+                                    <option value="all">All</option>
+                                    <option value="active" selected>Active</option>
+                                    <option value="inactive">Inactive</option>
+                                </select>
+                            </div>
+                            <div class="responsive-actions flex flex-wrap items-center gap-3">
+                                <button onclick="window.print()" class="rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-slate-600 transition hover:bg-slate-100"><i data-lucide="printer" class="h-4 w-4"></i></button>
+                                <button type="button" data-export="employees" class="rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-slate-600 transition hover:bg-slate-100"><i data-lucide="download" class="h-4 w-4"></i></button>
+                                <button type="button" data-open-modal="employee-modal" class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-indigo-700">
+                                    <i data-lucide="plus" class="h-4 w-4"></i>Add Employee
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="responsive-table-wrap overflow-x-auto">
+                            <table id="employees-table" class="responsive-table w-full">
+                                <thead class="border-b border-slate-200 bg-slate-50">
+                                    <tr>
+                                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">S.No</th>
+                                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">Emp ID</th>
+                                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">Name</th>
+                                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">Phone No</th>
+                                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">Email</th>
+                                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">Password</th>
+                                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">Emp Status</th>
+                                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">COINS</th>
+                                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">Action</th>
+                                    </tr>
+                                </thead>
+                                    <tbody class="divide-y divide-slate-200">
+                                                                                                                                                            <tr class="employee-row  transition hover:bg-slate-50" data-employee-id="3" data-employee-activity="active">
+                                            <td data-label="S.No" class="px-6 py-4 text-sm text-slate-600" data-employee-serial>1</td>
+                                            <td data-label="Emp ID" class="px-6 py-4 font-mono text-xs font-semibold text-slate-700">gt5g6u6</td>
+                                            <td data-label="Name" class="table-primary-cell px-6 py-4">
+                                                <div class="flex items-center gap-3">
+                                                    <span class="employee-table-avatar">B</span>                                                    <div>
+                                                        <p class="text-sm font-medium text-slate-800">bahi</p>
+                                                        <p class="text-xs text-slate-500">bahima135@gmail.com</p>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td data-label="Phone No" class="px-6 py-4 text-sm text-slate-600">8098429679</td>
+                                            <td data-label="Email" class="px-6 py-4 text-sm text-slate-600">bahima135@gmail.com</td>
+                                            <td data-label="Password" class="px-6 py-4 text-sm text-slate-600">
+                                                <span class="font-mono text-xs text-emerald-700">KKLRVVxFkS</span>
+                                            </td>
+                                            <td data-label="Emp Status" class="px-6 py-4 text-sm text-slate-600">
+                                                <span class="employee-status-badge is-active">
+                                                    Employee                                                </span>
+                                            </td>
+                                            <td data-label="Coins" class="px-6 py-4 text-sm text-slate-600">
+                                                <span class="employee-coin-value" aria-label="340.50 coins">
+                                                    <img src="assets/reward-coin.svg" alt="" class="employee-coin-icon" aria-hidden="true">
+                                                    <span>340.50</span>
+                                                </span>
+                                            </td>
+                                            <td data-label="Action" class="table-actions-cell px-6 py-4">
+                                                <div class="flex items-center gap-2">
+                                                    <button type="button" data-employee-edit="3" class="employee-action-button text-indigo-600" title="Update employee" aria-label="Update employee">
+                                                        <i data-lucide="square-pen" class="h-4 w-4"></i>
+                                                    </button>
+                                                    <a href="employeeDetails.php?id=3" class="employee-action-button text-slate-700" title="View employee" aria-label="View employee">
+                                                        <i data-lucide="eye" class="h-4 w-4"></i>
+                                                    </a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                                                                                                    <tr class="employee-row  transition hover:bg-slate-50" data-employee-id="2" data-employee-activity="active">
+                                            <td data-label="S.No" class="px-6 py-4 text-sm text-slate-600" data-employee-serial>2</td>
+                                            <td data-label="Emp ID" class="px-6 py-4 font-mono text-xs font-semibold text-slate-700">89hiun</td>
+                                            <td data-label="Name" class="table-primary-cell px-6 py-4">
+                                                <div class="flex items-center gap-3">
+                                                    <span class="employee-table-avatar">HK</span>                                                    <div>
+                                                        <p class="text-sm font-medium text-slate-800">Hasmath kathun</p>
+                                                        <p class="text-xs text-slate-500">hasmathhachu@gmail.com</p>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td data-label="Phone No" class="px-6 py-4 text-sm text-slate-600">9791992539</td>
+                                            <td data-label="Email" class="px-6 py-4 text-sm text-slate-600">hasmathhachu@gmail.com</td>
+                                            <td data-label="Password" class="px-6 py-4 text-sm text-slate-600">
+                                                <span class="font-mono text-xs text-emerald-700">twNvTFHdWE</span>
+                                            </td>
+                                            <td data-label="Emp Status" class="px-6 py-4 text-sm text-slate-600">
+                                                <span class="employee-status-badge is-active">
+                                                    Employee                                                </span>
+                                            </td>
+                                            <td data-label="Coins" class="px-6 py-4 text-sm text-slate-600">
+                                                <span class="employee-coin-value" aria-label="739.50 coins">
+                                                    <img src="assets/reward-coin.svg" alt="" class="employee-coin-icon" aria-hidden="true">
+                                                    <span>739.50</span>
+                                                </span>
+                                            </td>
+                                            <td data-label="Action" class="table-actions-cell px-6 py-4">
+                                                <div class="flex items-center gap-2">
+                                                    <button type="button" data-employee-edit="2" class="employee-action-button text-indigo-600" title="Update employee" aria-label="Update employee">
+                                                        <i data-lucide="square-pen" class="h-4 w-4"></i>
+                                                    </button>
+                                                    <a href="employeeDetails.php?id=2" class="employee-action-button text-slate-700" title="View employee" aria-label="View employee">
+                                                        <i data-lucide="eye" class="h-4 w-4"></i>
+                                                    </a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                                                                                                <tr id="employee-filter-empty" class="hidden">
+                                            <td colspan="9" class="px-6 py-10 text-center text-sm text-slate-500">No employees match this filter.</td>
+                                        </tr>
+                                                                    </tbody>
+                            </table>
+                        </div>
+                    </article>
+                </section>
+
+                <section id="projects-view" class="view-panel">
+                    <article class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+                        <div class="flex flex-col gap-4 border-b border-slate-200 p-6 lg:flex-row lg:items-center lg:justify-between">
+                            <div class="relative w-full max-w-md">
+                                <i data-lucide="search" class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></i>
+                                <input id="project-search" type="text" placeholder="Search projects..." class="w-full rounded-lg border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-4 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            <div class="responsive-actions flex items-center gap-3">
+                                <button type="button" data-export="projects" class="rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-slate-600 transition hover:bg-slate-100"><i data-lucide="download" class="h-4 w-4"></i></button>
+                                <button type="button" data-open-modal="project-modal" class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-indigo-700">
+                                    <i data-lucide="plus" class="h-4 w-4"></i>Add Project
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="responsive-table-wrap overflow-x-auto">
+                            <table id="projects-table" class="responsive-table w-full">
+                                <thead class="border-b border-slate-200 bg-slate-50">
+                                    <tr>
+                                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">S.No</th>
+                                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">Client Name</th>
+                                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">Project Name</th>
+                                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">Start Date</th>
+                                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">Deadline</th>
+                                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">Status</th>
+                                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">Assign To</th>
+                                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200">
+                                                                                                                    <tr class="project-row transition hover:bg-slate-50" data-project-id="19">
+                                            <td data-label="S.No" class="px-6 py-4 text-sm text-slate-600">1</td>
+                                            <td data-label="Client Name" class="px-6 py-4 text-sm font-medium text-slate-800">ram</td>
+                                            <td data-label="Project Name" class="table-primary-cell px-6 py-4">
+                                                <div class="flex items-center gap-2">
+                                                    <i data-lucide="folder-open" class="h-4 w-4 text-indigo-600"></i>
+                                                    <span class="text-sm font-medium text-slate-800" data-project-name-display>client-dashboard</span>
+                                                </div>
+                                            </td>
+                                            <td data-label="Start Date" class="px-6 py-4 text-sm text-slate-600">
+                                                2026-05-21 03:47 PM                                            </td>
+                                            <td data-label="Deadline" class="px-6 py-4">
+                                                <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">2026-06-04</span>
+                                            </td>
+                                            <td data-label="Status" class="px-6 py-4">
+                                                <span class="project-status-badge is-ongoing">Ongoing</span>
+                                            </td>
+                                            <td data-label="Assign To" class="px-6 py-4 text-sm text-slate-600">bahi, Hasmath kathun</td>
+                                            <td data-label="Action" class="table-actions-cell px-6 py-4">
+                                                <div class="flex items-center gap-2">
+                                                    <button type="button" data-project-view="19" class="project-action-button text-slate-700" title="View project" aria-label="View project">
+                                                        <i data-lucide="eye" class="h-4 w-4"></i>
+                                                    </button>
+                                                    <button type="button" data-project-edit="19" class="project-action-button text-indigo-600" title="Edit project" aria-label="Edit project">
+                                                        <i data-lucide="square-pen" class="h-4 w-4"></i>
+                                                    </button>
+                                                    <form method="POST" class="m-0" data-project-delete-form>
+                                                        <input type="hidden" name="csrf_token" value="095b6058df19fa3c3b1843843ae4d23056d8c6d8bdab702b8db4a896e02709b1">
+                                                        <input type="hidden" name="action" value="delete_project">
+                                                        <input type="hidden" name="project_id" value="19">
+                                                        <button type="submit" class="project-action-button text-rose-600" title="Delete project" aria-label="Delete project">
+                                                            <i data-lucide="trash-2" class="h-4 w-4"></i>
+                                                        </button>
+                                                    </form>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                                                                                                    <tr class="project-row transition hover:bg-slate-50" data-project-id="18">
+                                            <td data-label="S.No" class="px-6 py-4 text-sm text-slate-600">2</td>
+                                            <td data-label="Client Name" class="px-6 py-4 text-sm font-medium text-slate-800">ram</td>
+                                            <td data-label="Project Name" class="table-primary-cell px-6 py-4">
+                                                <div class="flex items-center gap-2">
+                                                    <i data-lucide="folder-open" class="h-4 w-4 text-indigo-600"></i>
+                                                    <span class="text-sm font-medium text-slate-800" data-project-name-display>ERP-Module</span>
+                                                </div>
+                                            </td>
+                                            <td data-label="Start Date" class="px-6 py-4 text-sm text-slate-600">
+                                                2026-05-21 02:27 PM                                            </td>
+                                            <td data-label="Deadline" class="px-6 py-4">
+                                                <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">2026-08-06</span>
+                                            </td>
+                                            <td data-label="Status" class="px-6 py-4">
+                                                <span class="project-status-badge is-unassigned">Unassigned</span>
+                                            </td>
+                                            <td data-label="Assign To" class="px-6 py-4 text-sm text-slate-600">NA</td>
+                                            <td data-label="Action" class="table-actions-cell px-6 py-4">
+                                                <div class="flex items-center gap-2">
+                                                    <button type="button" data-project-view="18" class="project-action-button text-slate-700" title="View project" aria-label="View project">
+                                                        <i data-lucide="eye" class="h-4 w-4"></i>
+                                                    </button>
+                                                    <button type="button" data-project-edit="18" class="project-action-button text-indigo-600" title="Edit project" aria-label="Edit project">
+                                                        <i data-lucide="square-pen" class="h-4 w-4"></i>
+                                                    </button>
+                                                    <form method="POST" class="m-0" data-project-delete-form>
+                                                        <input type="hidden" name="csrf_token" value="095b6058df19fa3c3b1843843ae4d23056d8c6d8bdab702b8db4a896e02709b1">
+                                                        <input type="hidden" name="action" value="delete_project">
+                                                        <input type="hidden" name="project_id" value="18">
+                                                        <button type="submit" class="project-action-button text-rose-600" title="Delete project" aria-label="Delete project">
+                                                            <i data-lucide="trash-2" class="h-4 w-4"></i>
+                                                        </button>
+                                                    </form>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                                                    </tbody>
+                            </table>
+                        </div>
+                    </article>
+                </section>
+
+                <section id="assign-view" class="view-panel space-y-6">
+                    <div id="assign-list-panel" class="assignment-panel space-y-6">
+                        <article class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+                            <div class="flex flex-col gap-4 border-b border-slate-200 p-6 lg:flex-row lg:items-center lg:justify-between">
+                                <div>
+                                    <h3 class="text-lg font-semibold text-slate-800">Projects Ready To Assign</h3>
+                                    <p class="mt-1 text-sm text-slate-500">Only unassigned projects appear here.</p>
+                                </div>
+                                <button type="button" data-assign-mode="form" class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-indigo-700">
+                                    <i data-lucide="clipboard-plus" class="h-4 w-4"></i>Assign Project
+                                </button>
+                            </div>
+
+                            <div class="flex flex-col gap-4 border-b border-slate-200 p-6 lg:flex-row lg:items-center lg:justify-between">
+                                <div class="flex flex-col gap-3 lg:flex-row">
+                                    <div class="relative w-full max-w-md">
+                                        <i data-lucide="search" class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></i>
+                                        <input id="assign-project-search" type="text" placeholder="Search projects..." class="w-full rounded-lg border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-4 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                                    </div>
+                                    <select id="assign-client-filter" class="w-full rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                                        <option value="">All clients</option>
+                                                                                    <option value="ram">ram</option>
+                                                                            </select>
+                                </div>
+                                <div class="responsive-actions flex items-center gap-3">
+                                    <button onclick="window.print()" class="rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-slate-600 transition hover:bg-slate-100"><i data-lucide="printer" class="h-4 w-4"></i></button>
+                                    <button type="button" data-export="assignable-projects" class="rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-slate-600 transition hover:bg-slate-100"><i data-lucide="download" class="h-4 w-4"></i></button>
+                                </div>
+                            </div>
+
+                            <div class="responsive-table-wrap overflow-x-auto">
+                                <table id="assignable-projects-table" class="responsive-table w-full">
+                                    <thead class="border-b border-slate-200 bg-slate-50">
+                                        <tr>
+                                            <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">S.No</th>
+                                            <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">Client Name</th>
+                                            <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">Project Name</th>
+                                            <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">Mobile No</th>
+                                            <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">Project Value</th>
+                                            <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">Start Date</th>
+                                            <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">Deadline</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-200">
+                                                                                    <tr class="assignable-project-row transition hover:bg-slate-50" data-client="ram">
+                                                <td data-label="S.No" class="px-6 py-4 text-sm text-slate-600">1</td>
+                                                <td data-label="Client Name" class="px-6 py-4 text-sm font-medium text-slate-800">ram</td>
+                                                <td data-label="Project Name" class="px-6 py-4 text-sm text-slate-600">ERP-Module</td>
+                                                <td data-label="Mobile No" class="px-6 py-4 text-sm text-slate-600">9334565676</td>
+                                                <td data-label="Project Value" class="px-6 py-4 text-sm text-slate-600">₹9,000,010,000</td>
+                                                <td data-label="Start Date" class="px-6 py-4 text-sm text-slate-600">2026-05-21 02:27 PM</td>
+                                                <td data-label="Deadline" class="px-6 py-4 text-sm text-slate-600">2026-08-06</td>
+                                            </tr>
+                                                                            </tbody>
+                                </table>
+                            </div>
+
+                            <div class="flex items-center justify-between border-t border-slate-200 px-6 py-4">
+                                <button id="assign-show-all" type="button" class="text-sm font-medium text-indigo-600 transition hover:text-indigo-600">Show all</button>
+                                <p class="text-sm text-slate-500">1 project(s) available</p>
+                            </div>
+                        </article>
+
+                        <article class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+                            <div class="flex flex-col gap-4 border-b border-slate-200 p-6 lg:flex-row lg:items-center lg:justify-between">
+                                <div>
+                                    <h3 class="text-lg font-semibold text-slate-800">Assigned Projects</h3>
+                                    <p class="mt-1 text-sm text-slate-500">Employees stay locked until the status is Completed.</p>
+                                </div>
+                                <div class="responsive-actions flex items-center gap-3">
+                                    <button onclick="window.print()" class="rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-slate-600 transition hover:bg-slate-100"><i data-lucide="printer" class="h-4 w-4"></i></button>
+                                    <button type="button" data-export="assigned-projects" class="rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-slate-600 transition hover:bg-slate-100"><i data-lucide="download" class="h-4 w-4"></i></button>
+                                </div>
+                            </div>
+                            <div class="responsive-table-wrap overflow-x-auto">
+                                <table id="assigned-projects-table" class="responsive-table w-full">
+                                    <thead class="border-b border-slate-200 bg-slate-50">
+                                        <tr>
+                                            <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">S.No</th>
+                                            <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">Project</th>
+                                            <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">Assigned To</th>
+                                            <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">Start Date With Time</th>
+                                            <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">Deadline</th>
+                                            <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">Status</th>
+                                            <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">Sprint</th>
+                                            <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">Update Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-200">
+                                                                                                                                <tr class="transition hover:bg-slate-50">
+                                                <td data-label="S.No" class="px-6 py-4 text-sm text-slate-600">1</td>
+                                                <td data-label="Project" class="px-6 py-4 text-sm font-medium text-slate-800">client-dashboard</td>
+                                                <td data-label="Assigned To" class="px-6 py-4 text-sm text-slate-600">bahi, Hasmath kathun</td>
+                                                <td data-label="Start Date" class="px-6 py-4 text-sm text-slate-600">2026-05-21 03:47 PM</td>
+                                                <td data-label="Deadline" class="px-6 py-4 text-sm text-slate-600">2026-06-04</td>
+                                                <td data-label="Status" class="px-6 py-4">
+                                                    <span class="project-status-badge is-ongoing">Ongoing</span>
+                                                </td>
+                                                <td data-label="Sprint" class="table-actions-cell px-6 py-4">
+                                                    <div class="assignment-sprint-actions">
+                                                        <a href="sprint_config.php?project_id=19&mode=edit" class="assignment-sprint-button is-icon-only" title="Edit sprint" aria-label="Edit sprint">
+                                                            <i data-lucide="square-pen" class="h-4 w-4"></i>
+                                                        </a>
+                                                                                                                    <a href="sprint_config.php?project_id=19&mode=view" class="assignment-sprint-button is-secondary is-icon-only" title="View sprint" aria-label="View sprint">
+                                                                <i data-lucide="eye" class="h-4 w-4"></i>
+                                                            </a>
+                                                                                                            </div>
+                                                </td>
+                                                <td data-label="Update Status" class="table-actions-cell px-6 py-4">
+                                                    <form method="POST" class="assignment-status-form">
+                                                        <input type="hidden" name="csrf_token" value="095b6058df19fa3c3b1843843ae4d23056d8c6d8bdab702b8db4a896e02709b1">
+                                                        <input type="hidden" name="action" value="update_project_status">
+                                                        <input type="hidden" name="project_id" value="19">
+                                                        <select name="status" class="assignment-status-select">
+                                                                                                                            <option value="ongoing" selected>Ongoing</option>
+                                                                                                                            <option value="in_process" >In Process</option>
+                                                                                                                            <option value="on_hold" >On Hold</option>
+                                                                                                                            <option value="completed" >Completed</option>
+                                                                                                                    </select>
+                                                        <button class="assignment-status-button">Update</button>
+                                                    </form>
+                                                </td>
+                                            </tr>
+                                                                            </tbody>
+                                </table>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div id="assign-form-panel" class="assignment-panel hidden space-y-6">
+                        <button type="button" data-assign-mode="list" class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50" aria-label="Previous page" title="Previous page">
+                            <span aria-hidden="true" class="text-lg leading-none">&larr;</span>
+                        </button>
+
+                        <article class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+                            <div class="mb-6 flex items-center gap-3">
+                                <span class="assignment-heading-icon"><i data-lucide="clipboard-check" class="h-5 w-5"></i></span>
+                                <div>
+                                    <h3 class="text-xl font-semibold text-slate-800">New Assignment</h3>
+                                    <p class="mt-1 text-sm text-slate-500">Assign a project schedule first, then choose employees inside sprint levels.</p>
+                                </div>
+                            </div>
+
+                            <form id="assignment-form" method="POST" class="space-y-6">
+                                <input type="hidden" name="csrf_token" value="095b6058df19fa3c3b1843843ae4d23056d8c6d8bdab702b8db4a896e02709b1">
+                                <input type="hidden" name="action" value="assign_project">
+
+                                <div class="grid gap-6 lg:grid-cols-2">
+                                    <div>
+                                        <label class="mb-2 block text-sm font-medium text-slate-700">Select Project *</label>
+                                        <select id="assignment-project-select" name="project_id" required class="w-full rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                                            <option value="">Choose a project...</option>
+                                                                                            <option value="18">ERP-Module - ram</option>
+                                                                                    </select>
+                                        <p class="mt-1 text-xs text-slate-500">1 project(s) available for assignment.</p>
+                                    </div>
+
+                                    <div>
+                                        <label class="mb-2 block text-sm font-medium text-slate-700">Start Date &amp; Time *</label>
+                                        <div class="grid gap-4 md:grid-cols-2">
+                                            <input id="assignment-start-date" type="date" name="assigned_date" required class="w-full rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                                            <input id="assignment-start-time" type="time" name="assigned_time" required class="w-full rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label class="mb-2 block text-sm font-medium text-slate-700">Deadline *</label>
+                                        <input id="assignment-deadline" type="date" name="deadline" required class="w-full rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                                    </div>
+                                </div>
+
+                                <div class="flex justify-end">
+                                    <button class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-6 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-indigo-700">
+                                        <i data-lucide="save" class="h-4 w-4"></i>Save Assignment
+                                    </button>
+                                </div>
+                            </form>
+                        </article>
+
+                        <article class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+                            <div class="assignment-preview-header border-b border-slate-200 p-6">
+                                <div>
+                                    <h3 class="text-lg font-semibold text-slate-800">Assignment Preview</h3>
+                                    <p id="assignment-preview-copy" class="mt-1 text-sm text-slate-500">Select a project and schedule to see the preview.</p>
+                                </div>
+                            </div>
+                            <div class="responsive-table-wrap overflow-x-auto">
+                                <table class="responsive-table w-full">
+                                    <thead class="border-b border-slate-200 bg-slate-50">
+                                        <tr>
+                                            <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">Status</th>
+                                            <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">Project</th>
+                                            <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">Start Date &amp; Time</th>
+                                            <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">Deadline</th>
+                                            <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">Sprint</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-200">
+                                        <tr id="assignment-preview-row" class="assignment-preview-row hidden">
+                                            <td data-label="Status" class="px-6 py-4"><span id="assignment-preview-status" class="assignment-preview-status">In progress</span></td>
+                                            <td data-label="Project" id="assignment-preview-project" class="px-6 py-4 text-sm font-medium text-slate-800">—</td>
+                                            <td data-label="Start Date" id="assignment-preview-start" class="px-6 py-4 text-sm text-slate-600">—</td>
+                                            <td data-label="Deadline" id="assignment-preview-deadline" class="px-6 py-4 text-sm text-slate-600">—</td>
+                                            <td data-label="Sprint" class="table-actions-cell px-6 py-4">
+                                                <a id="assignment-preview-sprint" href="#" class="assignment-sprint-button is-icon-only is-disabled" aria-disabled="true" title="Configure sprint" aria-label="Configure sprint">
+                                                    <i data-lucide="square-pen" class="h-4 w-4"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        <tr id="assignment-preview-empty">
+                                            <td colspan="5" class="px-6 py-8 text-center text-sm text-slate-500">No assignment in progress.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <form id="admin-photo-upload-form" method="POST" enctype="multipart/form-data" action="admin_dashboard.php?view=projects" class="m-0">
+        <input type="hidden" name="csrf_token" value="095b6058df19fa3c3b1843843ae4d23056d8c6d8bdab702b8db4a896e02709b1">
+        <input type="hidden" name="action" value="update_admin_profile_photo">
+        <input id="admin-profile-photo-input" type="file" name="profile_photo" accept="image/png,image/jpeg,image/webp" required class="avatar-upload-input" data-auto-submit-photo>
+    </form>
+
+    <div id="profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
+        <div class="modal-card profile-modal-card w-full max-w-3xl overflow-hidden rounded-2xl bg-white shadow-2xl">
+            <div class="modal-header profile-modal-header flex items-center justify-between border-b border-slate-200 px-6 py-5">
+                <div class="profile-modal-title">
+                    <label for="admin-profile-photo-input" class="avatar-upload-label" title="Update profile picture" aria-label="Update profile picture">
+                        <span class="profile-modal-avatar"><img src="uploads/profile_photos/admin-1-401874b2c76379d2.png" alt="Gideom James Samuel S"></span>                        <span class="avatar-upload-cue" aria-hidden="true"><i data-lucide="camera" class="h-4 w-4"></i></span>
+                    </label>
+                    <div>
+                        <p class="profile-modal-eyebrow">Admin Account</p>
+                        <h3 data-profile-modal-title class="text-xl font-bold text-slate-800">Admin Details</h3>
+                        <p data-profile-modal-subtitle class="mt-1 text-sm text-slate-500">View admin contact and account details.</p>
+                    </div>
+                </div>
+                <button type="button" data-close-modal="profile-modal" class="rounded-lg p-2 text-slate-600 transition hover:bg-slate-100"><i data-lucide="x" class="h-5 w-5"></i></button>
+            </div>
+            <form method="POST" class="modal-form" enctype="multipart/form-data">
+                <input type="hidden" name="csrf_token" value="095b6058df19fa3c3b1843843ae4d23056d8c6d8bdab702b8db4a896e02709b1">
+                <input type="hidden" name="action" value="update_admin_profile">
+                <div class="modal-body profile-modal-body overflow-y-auto p-6">
+                    <section data-profile-details-panel class="profile-details-panel">
+                        <div class="profile-summary-hero">
+                            <div>
+                                <p class="profile-summary-kicker">Signed in as</p>
+                                <h4>Gideom James Samuel S</h4>
+                                <p>@admin - Administrator</p>
+                            </div>
+                            <button type="button" data-profile-edit class="profile-summary-edit">
+                                <i data-lucide="square-pen" class="h-4 w-4"></i>Edit
+                            </button>
+                        </div>
+
+                        <div class="profile-details-grid">
+                            <div class="profile-info-tile">
+                                <span>Full Name</span>
+                                <strong>Gideom James Samuel S</strong>
+                            </div>
+                            <div class="profile-info-tile">
+                                <span>Username</span>
+                                <strong>admin</strong>
+                            </div>
+                            <div class="profile-info-tile">
+                                <span>Email Address</span>
+                                <strong>gideom@roririsoft.com</strong>
+                            </div>
+                            <div class="profile-info-tile">
+                                <span>Mobile Number</span>
+                                <strong>8056244364</strong>
+                            </div>
+                            <div class="profile-info-tile profile-info-tile-wide">
+                                <span>Address</span>
+                                <strong>Not added</strong>
+                            </div>
+                            <div class="profile-info-tile">
+                                <span>Role</span>
+                                <strong>Administrator</strong>
+                            </div>
+                            <div class="profile-info-tile">
+                                <span>Created</span>
+                                <strong>2026-05-15 01:21 PM</strong>
+                            </div>
+                            <div class="profile-info-tile">
+                                <span>Last Updated</span>
+                                <strong>2026-05-21 12:37 PM</strong>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section data-profile-edit-panel class="profile-edit-panel hidden space-y-4">
+                        <div class="profile-photo-field">
+                            <label class="mb-2 block text-sm font-medium text-slate-700">Profile Picture</label>
+                            <div class="profile-photo-row">
+                                <label for="admin-profile-photo-input" class="avatar-upload-label" title="Update profile picture" aria-label="Update profile picture">
+                                    <span class="profile-photo-preview"><img src="uploads/profile_photos/admin-1-401874b2c76379d2.png" alt="Gideom James Samuel S"></span>                                    <span class="avatar-upload-cue" aria-hidden="true"><i data-lucide="camera" class="h-4 w-4"></i></span>
+                                </label>
+                                <div class="profile-photo-input">
+                                    <p class="mt-1 text-xs text-slate-500">JPG, PNG, or WEBP. Max 2 MB.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="grid gap-4 md:grid-cols-2">
+                            <div>
+                                <label class="mb-2 block text-sm font-medium text-slate-700">Full Name</label>
+                                <input type="text" name="full_name" data-name-field minlength="2" maxlength="100" value="Gideom James Samuel S" placeholder="Enter admin full name" title="Use letters, spaces, dots, apostrophes, or hyphens only." class="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            <div>
+                                <label class="mb-2 block text-sm font-medium text-slate-700">Username *</label>
+                                <input type="text" name="username" required minlength="3" maxlength="50" pattern="[A-Za-z][A-Za-z0-9._-]{2,49}" value="admin" placeholder="admin" title="Start with a letter. Use letters, numbers, dots, underscores, or hyphens." class="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                        </div>
+
+                        <div class="grid gap-4 md:grid-cols-2">
+                            <div>
+                                <label class="mb-2 block text-sm font-medium text-slate-700">Email Address</label>
+                                <input type="email" name="email" maxlength="120" autocomplete="email" value="gideom@roririsoft.com" placeholder="admin@example.com" class="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            <div>
+                                <label class="mb-2 block text-sm font-medium text-slate-700">Mobile Number</label>
+                                <input type="tel" name="phone" data-mobile-field inputmode="numeric" autocomplete="tel" minlength="10" maxlength="10" pattern="[6-9][0-9]{9}" value="8056244364" placeholder="9876543210" title="Enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9." class="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="mb-2 block text-sm font-medium text-slate-700">Address</label>
+                            <textarea name="address" rows="3" placeholder="Enter admin address" class="w-full resize-none rounded-lg border border-slate-200 px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500"></textarea>
+                        </div>
+
+                        <div class="profile-password-box">
+                            <div>
+                                <h4 class="text-sm font-semibold text-slate-800">Password</h4>
+                                <p class="mt-1 text-xs text-slate-500">Leave both fields empty if you do not want to change the password.</p>
+                            </div>
+                            <div class="grid gap-4 md:grid-cols-2">
+                                <div>
+                                    <label class="mb-2 block text-sm font-medium text-slate-700">New Password</label>
+                                    <input type="password" name="new_password" minlength="8" autocomplete="new-password" placeholder="Minimum 8 characters" class="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                                </div>
+                                <div>
+                                    <label class="mb-2 block text-sm font-medium text-slate-700">Confirm Password</label>
+                                    <input type="password" name="confirm_password" minlength="8" autocomplete="new-password" placeholder="Re-enter password" class="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                <div data-profile-edit-footer class="modal-footer flex hidden justify-end gap-3 border-t border-slate-200 px-6 py-4">
+                    <button type="button" data-profile-cancel-edit class="rounded-lg bg-slate-100 px-5 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-200">Back</button>
+                    <button class="rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-indigo-700">Save Profile</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="employee-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
+        <div class="modal-card w-full max-w-3xl overflow-hidden rounded-2xl bg-white shadow-2xl">
+            <div class="modal-header flex items-center justify-between border-b border-slate-200 px-6 py-5">
+                <h3 class="text-xl font-bold text-slate-800">Add New Employee</h3>
+                <button type="button" data-close-modal="employee-modal" class="rounded-lg p-2 text-slate-600 transition hover:bg-slate-100"><i data-lucide="x" class="h-5 w-5"></i></button>
+            </div>
+            <form method="POST" class="modal-form" enctype="multipart/form-data">
+                <input type="hidden" name="csrf_token" value="095b6058df19fa3c3b1843843ae4d23056d8c6d8bdab702b8db4a896e02709b1">
+                <input type="hidden" name="action" value="add_employee">
+                <div class="modal-body space-y-4 overflow-y-auto p-6" style="max-height: 70vh;">
+                    <div>
+                        <label class="mb-2 block text-sm font-medium text-slate-700">Full Name *</label>
+                        <input type="text" name="name" data-name-field required minlength="2" maxlength="100" placeholder="Enter full name" title="Use letters, spaces, dots, apostrophes, or hyphens only." class="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    <div>
+                        <label class="mb-2 block text-sm font-medium text-slate-700">Profile Picture</label>
+                        <input type="file" name="profile_photo" accept="image/png,image/jpeg,image/webp" class="w-full rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                        <p class="mt-1 text-xs text-slate-500">JPG, PNG, or WEBP. Max 2 MB.</p>
+                    </div>
+                    <div class="grid gap-4 md:grid-cols-2">
+                        <div>
+                            <label class="mb-2 block text-sm font-medium text-slate-700">Emp ID *</label>
+                            <input type="text" name="user_id" required minlength="2" maxlength="50" pattern="[A-Za-z0-9][A-Za-z0-9._-]{1,49}" placeholder="EMP-0001" title="Use letters, numbers, dots, underscores, or hyphens." class="w-full rounded-lg border border-slate-200 px-4 py-2.5 font-mono text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label class="mb-2 block text-sm font-medium text-slate-700">Emp Status *</label>
+                            <select name="employee_status" required class="w-full rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                                <option value="">Choose employee status...</option>
+                                                                    <option value="Internship">Internship</option>
+                                                                    <option value="Employee">Employee</option>
+                                                                    <option value="Freelancer">Freelancer</option>
+                                                                    <option value="Inactive">Inactive</option>
+                                                            </select>
+                        </div>
+                    </div>
+                    <div class="grid gap-4 md:grid-cols-2">
+                        <div>
+                            <label class="mb-2 block text-sm font-medium text-slate-700">Company Email *</label>
+                            <input type="email" name="company_email" required maxlength="120" autocomplete="email" placeholder="employee@company.com" class="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label class="mb-2 block text-sm font-medium text-slate-700">Personal Email *</label>
+                            <input type="email" name="personal_email" required maxlength="120" autocomplete="email" placeholder="personal@gmail.com" class="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                    </div>
+                    <div class="grid gap-4 md:grid-cols-2">
+                        <div>
+                            <label class="mb-2 block text-sm font-medium text-slate-700">Blood Group *</label>
+                            <select name="blood_group" required class="w-full rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                                <option value="">Choose blood group...</option>
+                                                                    <option value="A+">A+</option>
+                                                                    <option value="A-">A-</option>
+                                                                    <option value="B+">B+</option>
+                                                                    <option value="B-">B-</option>
+                                                                    <option value="AB+">AB+</option>
+                                                                    <option value="AB-">AB-</option>
+                                                                    <option value="O+">O+</option>
+                                                                    <option value="O-">O-</option>
+                                                            </select>
+                        </div>
+                        <div>
+                            <label class="mb-2 block text-sm font-medium text-slate-700">Marital Status *</label>
+                            <select name="marital_status" required class="w-full rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                                <option value="">Choose status...</option>
+                                                                    <option value="Unmarried">Unmarried</option>
+                                                                    <option value="Married">Married</option>
+                                                                    <option value="Divorced">Divorced</option>
+                                                                    <option value="Widowed">Widowed</option>
+                                                            </select>
+                        </div>
+                    </div>
+                    <div class="grid gap-4 md:grid-cols-2">
+                        <div>
+                            <label class="mb-2 block text-sm font-medium text-slate-700">Mobile Number *</label>
+                            <input type="tel" name="phone" data-mobile-field required inputmode="numeric" autocomplete="tel" minlength="10" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="9876543210" title="Enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9." class="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label class="mb-2 block text-sm font-medium text-slate-700">Date Of Birth *</label>
+                            <input type="date" name="date_of_birth" required class="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                    </div>
+                    <div class="grid gap-4 md:grid-cols-2">
+                        <div>
+                            <label class="mb-2 block text-sm font-medium text-slate-700">Joining Date *</label>
+                            <input type="date" name="joining_date" required class="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="mb-2 block text-sm font-medium text-slate-700">Address *</label>
+                        <textarea name="address" rows="3" required placeholder="Enter address" class="w-full resize-none rounded-lg border border-slate-200 px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500"></textarea>
+                    </div>
+                    <div class="rounded-lg border border-indigo-200 bg-indigo-50 p-4 text-sm text-indigo-800">
+                        Password is generated automatically after creation. Emp ID and Emp Status will show as static values in the table.
+                    </div>
+                </div>
+                <div class="modal-footer flex justify-end gap-3 border-t border-slate-200 px-6 py-4">
+                    <button type="button" data-close-modal="employee-modal" class="rounded-lg bg-slate-100 px-5 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-200">Cancel</button>
+                    <button class="rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-indigo-700">Add Employee</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="employee-view-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
+        <div class="modal-card w-full max-w-5xl overflow-hidden rounded-2xl bg-white shadow-2xl">
+            <div class="modal-header flex items-center justify-between border-b border-slate-200 px-6 py-5">
+                <div>
+                    <h3 class="text-xl font-bold text-slate-800">Employee View</h3>
+                    <p class="mt-1 text-sm text-slate-500">Full profile details and visible credentials.</p>
+                </div>
+                <button type="button" data-close-modal="employee-view-modal" class="rounded-lg p-2 text-slate-600 transition hover:bg-slate-100"><i data-lucide="x" class="h-5 w-5"></i></button>
+            </div>
+            <div class="modal-body p-6">
+                <div class="grid gap-5 lg:grid-cols-[0.9fr_1.6fr]">
+                    <aside class="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm">
+                        <span data-view-avatar class="employee-view-avatar">E</span>
+                        <h4 data-view-name class="mt-5 text-2xl font-bold text-slate-900">Employee</h4>
+                        <p data-view-role class="mt-1 text-sm text-slate-500">Employee</p>
+                        <div class="mt-6 rounded-xl bg-indigo-50 p-4">
+                            <p class="text-xs font-semibold uppercase tracking-wide text-indigo-500">Coins</p>
+                            <p data-view-coins class="mt-1 text-3xl font-bold text-indigo-700">0</p>
+                        </div>
+                    </aside>
+
+                    <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                        <div class="employee-profile-grid">
+                            <div class="employee-profile-detail">
+                                <span>Company Email</span>
+                                <strong data-view-company-email>-</strong>
+                            </div>
+                            <div class="employee-profile-detail">
+                                <span>Personal Email</span>
+                                <strong data-view-personal-email>-</strong>
+                            </div>
+                            <div class="employee-profile-detail">
+                                <span>Blood Group</span>
+                                <strong data-view-blood-group>-</strong>
+                            </div>
+                            <div class="employee-profile-detail">
+                                <span>Marital Status</span>
+                                <strong data-view-marital-status>-</strong>
+                            </div>
+                            <div class="employee-profile-detail">
+                                <span>Mobile</span>
+                                <strong data-view-phone>-</strong>
+                            </div>
+                            <div class="employee-profile-detail employee-profile-detail-wide">
+                                <span>Address</span>
+                                <strong data-view-address>-</strong>
+                            </div>
+                            <div class="employee-profile-detail">
+                                <span>Date Of Birth</span>
+                                <strong data-view-date-of-birth>-</strong>
+                            </div>
+                            <div class="employee-profile-detail">
+                                <span>Joining Date</span>
+                                <strong data-view-joining-date>-</strong>
+                            </div>
+                            <div class="employee-profile-detail">
+                                <span>Emp ID</span>
+                                <strong data-view-user-id class="font-mono">-</strong>
+                            </div>
+                            <div class="employee-profile-detail">
+                                <span>Emp Status</span>
+                                <strong data-view-employee-status>-</strong>
+                            </div>
+                            <div class="employee-profile-detail">
+                                <span>Password</span>
+                                <strong data-view-password class="font-mono text-emerald-700">-</strong>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="employee-update-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
+        <div class="modal-card w-full max-w-3xl overflow-hidden rounded-2xl bg-white shadow-2xl">
+            <div class="modal-header flex items-center justify-between border-b border-slate-200 px-6 py-5">
+                <div>
+                    <h3 class="text-xl font-bold text-slate-800">Update Employee</h3>
+                    <p class="mt-1 text-sm text-slate-500">Edit profile details, visible password, and coins.</p>
+                </div>
+                <button type="button" data-close-modal="employee-update-modal" class="rounded-lg p-2 text-slate-600 transition hover:bg-slate-100"><i data-lucide="x" class="h-5 w-5"></i></button>
+            </div>
+            <form method="POST" class="modal-form" enctype="multipart/form-data">
+                <input type="hidden" name="csrf_token" value="095b6058df19fa3c3b1843843ae4d23056d8c6d8bdab702b8db4a896e02709b1">
+                <input type="hidden" name="action" value="update_employee">
+                <input type="hidden" name="employee_id" data-edit-employee-id>
+                <div class="modal-body space-y-4 overflow-y-auto p-6" style="max-height: 70vh;">
+                    <div class="grid gap-4 md:grid-cols-2">
+                        <div>
+                            <label class="mb-2 block text-sm font-medium text-slate-700">Full Name *</label>
+                            <input type="text" name="name" data-edit-name data-name-field required minlength="2" maxlength="100" title="Use letters, spaces, dots, apostrophes, or hyphens only." class="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label class="mb-2 block text-sm font-medium text-slate-700">Emp ID *</label>
+                            <input type="text" name="user_id" data-edit-user-id required minlength="2" maxlength="50" pattern="[A-Za-z0-9][A-Za-z0-9._-]{1,49}" title="Use letters, numbers, dots, underscores, or hyphens." class="w-full rounded-lg border border-slate-200 px-4 py-2.5 font-mono text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                    </div>
+                    <div class="profile-photo-field">
+                        <label class="mb-2 block text-sm font-medium text-slate-700">Profile Picture</label>
+                        <div class="profile-photo-row">
+                            <span data-edit-profile-photo-preview class="profile-photo-preview">E</span>
+                            <div class="profile-photo-input">
+                                <input type="file" name="profile_photo" accept="image/png,image/jpeg,image/webp" class="w-full rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                                <p class="mt-1 text-xs text-slate-500">JPG, PNG, or WEBP. Max 2 MB.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid gap-4 md:grid-cols-2">
+                        <div>
+                            <label class="mb-2 block text-sm font-medium text-slate-700">Company Email *</label>
+                            <input type="email" name="company_email" data-edit-company-email required maxlength="120" class="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label class="mb-2 block text-sm font-medium text-slate-700">Personal Email *</label>
+                            <input type="email" name="personal_email" data-edit-personal-email required maxlength="120" class="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                    </div>
+                    <div class="grid gap-4 md:grid-cols-2">
+                        <div>
+                            <label class="mb-2 block text-sm font-medium text-slate-700">Blood Group *</label>
+                            <select name="blood_group" data-edit-blood-group required class="w-full rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                                <option value="">Choose blood group...</option>
+                                                                    <option value="A+">A+</option>
+                                                                    <option value="A-">A-</option>
+                                                                    <option value="B+">B+</option>
+                                                                    <option value="B-">B-</option>
+                                                                    <option value="AB+">AB+</option>
+                                                                    <option value="AB-">AB-</option>
+                                                                    <option value="O+">O+</option>
+                                                                    <option value="O-">O-</option>
+                                                            </select>
+                        </div>
+                        <div>
+                            <label class="mb-2 block text-sm font-medium text-slate-700">Marital Status *</label>
+                            <select name="marital_status" data-edit-marital-status required class="w-full rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                                <option value="">Choose status...</option>
+                                                                    <option value="Unmarried">Unmarried</option>
+                                                                    <option value="Married">Married</option>
+                                                                    <option value="Divorced">Divorced</option>
+                                                                    <option value="Widowed">Widowed</option>
+                                                            </select>
+                        </div>
+                    </div>
+                    <div class="grid gap-4 md:grid-cols-2">
+                        <div>
+                            <label class="mb-2 block text-sm font-medium text-slate-700">Mobile Number *</label>
+                            <input type="tel" name="phone" data-edit-phone data-mobile-field required inputmode="numeric" autocomplete="tel" minlength="10" maxlength="10" pattern="[6-9][0-9]{9}" title="Enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9." class="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label class="mb-2 block text-sm font-medium text-slate-700">Coins *</label>
+                            <input type="number" name="coins" data-edit-coins required min="0" step="1" class="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="mb-2 block text-sm font-medium text-slate-700">Emp Status *</label>
+                        <select name="employee_status" data-edit-employee-status required class="w-full rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                            <option value="">Choose employee status...</option>
+                                                            <option value="Internship">Internship</option>
+                                                            <option value="Employee">Employee</option>
+                                                            <option value="Freelancer">Freelancer</option>
+                                                            <option value="Inactive">Inactive</option>
+                                                    </select>
+                    </div>
+                    <div class="grid gap-4 md:grid-cols-2">
+                        <div>
+                            <label class="mb-2 block text-sm font-medium text-slate-700">Date Of Birth *</label>
+                            <input type="date" name="date_of_birth" data-edit-date-of-birth required class="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label class="mb-2 block text-sm font-medium text-slate-700">Joining Date *</label>
+                            <input type="date" name="joining_date" data-edit-joining-date required class="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="mb-2 block text-sm font-medium text-slate-700">Password</label>
+                        <input type="text" name="plain_password" data-edit-password minlength="6" placeholder="Enter visible employee password" class="w-full rounded-lg border border-slate-200 px-4 py-2.5 font-mono text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                        <p class="mt-1 text-xs text-slate-500">If you change this, employee login password also changes.</p>
+                    </div>
+                    <div>
+                        <label class="mb-2 block text-sm font-medium text-slate-700">Address *</label>
+                        <textarea name="address" data-edit-address rows="3" required class="w-full resize-none rounded-lg border border-slate-200 px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer flex justify-end gap-3 border-t border-slate-200 px-6 py-4">
+                    <button type="button" data-close-modal="employee-update-modal" class="rounded-lg bg-slate-100 px-5 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-200">Cancel</button>
+                    <button class="rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-indigo-700">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
+        <div class="modal-card w-full max-w-3xl overflow-hidden rounded-2xl bg-white shadow-2xl">
+            <div class="modal-header flex items-center justify-between border-b border-slate-200 px-6 py-5">
+                <h3 class="text-xl font-bold text-slate-800" data-project-modal-title>Add New Project</h3>
+                <button type="button" data-close-modal="project-modal" class="rounded-lg p-2 text-slate-600 transition hover:bg-slate-100"><i data-lucide="x" class="h-5 w-5"></i></button>
+            </div>
+            <form method="POST" class="modal-form">
+                <input type="hidden" name="csrf_token" value="095b6058df19fa3c3b1843843ae4d23056d8c6d8bdab702b8db4a896e02709b1">
+                <input type="hidden" name="action" value="add_project" data-project-action>
+                <input type="hidden" name="project_id" data-project-id>
+                <input type="hidden" name="project_modules_payload" data-project-modules-payload>
+                <div class="modal-body space-y-4 overflow-y-auto p-6">
+                    <div class="grid gap-4 md:grid-cols-2">
+                        <div>
+                            <label class="mb-2 block text-sm font-medium text-slate-700">Project Name *</label>
+                            <input type="text" name="project_name" data-project-name required minlength="2" maxlength="150" placeholder="Enter project name" class="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label class="mb-2 block text-sm font-medium text-slate-700">Project Value (₹) *</label>
+                            <input type="number" name="quotation" data-project-quotation min="0" step="0.01" required placeholder="0" class="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                    </div>
+                    <div class="project-module-field">
+                        <label class="mb-2 block text-sm font-medium text-slate-700">Select Module</label>
+                        <div class="project-module-picker" data-project-module-picker>
+                            <button type="button" class="project-module-trigger" data-project-module-trigger aria-expanded="false">
+                                <span data-project-module-summary>Choose modules...</span>
+                                <i data-lucide="chevron-down" class="h-4 w-4"></i>
+                            </button>
+                            <div class="project-module-menu hidden" data-project-module-menu>
+                                <div class="project-module-menu-head">
+                                    <strong>Modules</strong>
+                                    <button type="button" class="project-module-icon-button" data-project-module-add-toggle title="Add module" aria-label="Add module">
+                                        <i data-lucide="square-pen" class="h-4 w-4"></i>
+                                    </button>
+                                </div>
+                                <div class="project-module-new hidden" data-project-module-new>
+                                    <input type="text" data-project-module-new-name maxlength="150" placeholder="Module name">
+                                    <button type="button" data-project-module-add>ADD</button>
+                                </div>
+                                <div class="project-module-options" data-project-module-options></div>
+                            </div>
+                        </div>
+                        <div class="project-module-selected" data-project-module-selected></div>
+                    </div>
+                    <div class="grid gap-4 md:grid-cols-2">
+                        <div>
+                            <label class="mb-2 block text-sm font-medium text-slate-700">Start Date *</label>
+                            <input type="datetime-local" name="start_date" data-project-start-date required class="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label class="mb-2 block text-sm font-medium text-slate-700">Deadline *</label>
+                            <input type="date" name="deadline" data-project-deadline required class="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="mb-2 block text-sm font-medium text-slate-700">Client Name *</label>
+                        <input type="text" name="client_name" data-project-client-name data-name-field required minlength="2" maxlength="100" placeholder="Enter client name" title="Use letters, spaces, dots, apostrophes, or hyphens only." class="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    <div class="grid gap-4 md:grid-cols-2">
+                        <div>
+                            <label class="mb-2 block text-sm font-medium text-slate-700">Mobile Number *</label>
+                            <input type="tel" name="mobile_no" data-project-mobile-no data-mobile-field required inputmode="numeric" autocomplete="tel" minlength="10" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="9876543210" title="Enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9." class="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label class="mb-2 block text-sm font-medium text-slate-700">Email Address *</label>
+                            <input type="email" name="email" data-project-email required maxlength="120" autocomplete="email" placeholder="email@example.com" class="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="mb-2 block text-sm font-medium text-slate-700">Address</label>
+                        <textarea name="address" data-project-address rows="2" placeholder="Enter address" class="w-full resize-none rounded-lg border border-slate-200 px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500"></textarea>
+                    </div>
+                    <div>
+                        <label class="mb-2 block text-sm font-medium text-slate-700">Description</label>
+                        <textarea name="description" data-project-description rows="3" placeholder="Project description..." class="w-full resize-none rounded-lg border border-slate-200 px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer flex justify-end gap-3 border-t border-slate-200 px-6 py-4">
+                    <button type="button" data-close-modal="project-modal" class="rounded-lg bg-slate-100 px-5 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-200">Cancel</button>
+                    <button class="rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-indigo-700" data-project-submit>Create Project</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="project-module-detail-modal" class="module-detail-modal fixed inset-0 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
+        <div class="modal-card module-detail-card w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-2xl">
+            <div class="modal-header flex items-center justify-between border-b border-slate-200 px-6 py-5">
+                <h3 class="text-xl font-bold text-slate-800" data-module-detail-title>Module Details</h3>
+                <button type="button" data-module-detail-close class="rounded-lg p-2 text-slate-600 transition hover:bg-slate-100"><i data-lucide="x" class="h-5 w-5"></i></button>
+            </div>
+            <div class="modal-body space-y-4 p-6">
+                <input type="hidden" data-module-detail-index>
+                <div>
+                    <label class="mb-2 block text-sm font-medium text-slate-700">Name *</label>
+                    <input type="text" data-module-detail-name minlength="2" maxlength="150" class="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div>
+                    <label class="mb-2 block text-sm font-medium text-slate-700">Project Value *</label>
+                    <input type="number" data-module-detail-amount min="0" step="0.01" placeholder="0" class="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500">
+                </div>
+            </div>
+            <div class="modal-footer flex justify-end gap-3 border-t border-slate-200 px-6 py-4">
+                <button type="button" data-module-detail-close class="rounded-lg bg-slate-100 px-5 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-200">Cancel</button>
+                <button type="button" data-module-detail-save class="rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-indigo-700">Save Module</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="project-view-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
+        <div class="modal-card w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-2xl">
+            <div class="modal-header flex items-center justify-between border-b border-slate-200 px-6 py-5">
+                <div>
+                    <h3 class="text-xl font-bold text-slate-800">Project Details</h3>
+                    <p class="mt-1 text-sm text-slate-500" data-project-view-client-subtitle>-</p>
+                </div>
+                <button type="button" data-close-modal="project-view-modal" class="rounded-lg p-2 text-slate-600 transition hover:bg-slate-100"><i data-lucide="x" class="h-5 w-5"></i></button>
+            </div>
+            <div class="modal-body space-y-4 overflow-y-auto p-6" style="max-height: 72vh;">
+                <div class="project-view-hero">
+                    <div class="flex min-w-0 items-start gap-3">
+                        <span class="project-view-icon">
+                            <i data-lucide="folder-open" class="h-5 w-5"></i>
+                        </span>
+                        <div class="min-w-0">
+                            <p class="text-xs font-semibold uppercase text-indigo-600">Project</p>
+                            <h4 class="mt-1 text-2xl font-bold text-slate-900" data-project-view-name>-</h4>
+                        </div>
+                    </div>
+                    <span class="project-status-badge is-unassigned" data-project-view-status>Unassigned</span>
+                </div>
+
+                <div class="project-view-grid">
+                    <div class="project-view-item">
+                        <span>Client Name</span>
+                        <strong data-project-view-client>-</strong>
+                    </div>
+                    <div class="project-view-item">
+                        <span>Assigned To</span>
+                        <strong data-project-view-assigned>-</strong>
+                    </div>
+                    <div class="project-view-item">
+                        <span>Mobile Number</span>
+                        <strong data-project-view-mobile>-</strong>
+                    </div>
+                    <div class="project-view-item">
+                        <span>Email Address</span>
+                        <strong data-project-view-email>-</strong>
+                    </div>
+                    <div class="project-view-item">
+                        <span>Project Value</span>
+                        <strong data-project-view-quotation>-</strong>
+                    </div>
+                    <div class="project-view-item">
+                        <span>Deadline</span>
+                        <strong data-project-view-deadline>-</strong>
+                    </div>
+                    <div class="project-view-item">
+                        <span>Start Date</span>
+                        <strong data-project-view-start>-</strong>
+                    </div>
+                    <div class="project-view-item">
+                        <span>Project ID</span>
+                        <strong data-project-view-id>-</strong>
+                    </div>
+                </div>
+
+                <div class="project-view-panel">
+                    <span>Modules</span>
+                    <div class="project-view-module-list" data-project-view-modules>-</div>
+                </div>
+
+                <div class="project-view-panel">
+                    <span>Address</span>
+                    <p data-project-view-address>-</p>
+                </div>
+                <div class="project-view-panel">
+                    <span>Description</span>
+                    <p data-project-view-description>-</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="project-delete-confirm-modal" class="sweet-confirm-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div class="sweet-confirm-card">
+            <div class="sweet-confirm-bar"></div>
+            <div class="sweet-confirm-body">
+                <span class="sweet-confirm-icon">
+                    <i data-lucide="trash-2" class="h-6 w-6"></i>
+                </span>
+                <div>
+                    <h3 class="sweet-confirm-title">Delete this project?</h3>
+                    <p class="sweet-confirm-copy">
+                        <span class="sweet-confirm-name" data-delete-project-name>this project</span> will be removed permanently. This action cannot be undone.
+                    </p>
+                </div>
+            </div>
+            <div class="sweet-confirm-actions">
+                <button type="button" data-cancel-project-delete class="sweet-confirm-button is-cancel">Cancel</button>
+                <button type="button" data-confirm-project-delete class="sweet-confirm-button is-danger">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function installSweetAlert() {
+            function closeAlert(backdrop, resolve) {
+                backdrop.remove();
+                resolve();
+            }
+
+            window.showSweetAlert = function showSweetAlert(message, options = {}) {
+                return new Promise(resolve => {
+                    document.querySelectorAll('[data-sweet-alert-instance]').forEach(alert => alert.remove());
+
+                    const backdrop = document.createElement('div');
+                    backdrop.className = 'sweet-alert-backdrop fixed inset-0 z-50 flex items-center justify-center p-4';
+                    backdrop.dataset.sweetAlertInstance = 'true';
+                    backdrop.setAttribute('role', 'dialog');
+                    backdrop.setAttribute('aria-modal', 'true');
+
+                    const card = document.createElement('div');
+                    card.className = 'sweet-alert-card';
+
+                    const bar = document.createElement('div');
+                    bar.className = 'sweet-alert-bar';
+
+                    const body = document.createElement('div');
+                    body.className = 'sweet-alert-body';
+
+                    const icon = document.createElement('span');
+                    icon.className = 'sweet-alert-icon';
+                    icon.innerHTML = '<i data-lucide="info" class="h-6 w-6"></i>';
+
+                    const copy = document.createElement('div');
+                    const title = document.createElement('h3');
+                    title.className = 'sweet-alert-title';
+                    title.textContent = options.title || 'Message';
+                    const text = document.createElement('p');
+                    text.className = 'sweet-alert-message';
+                    text.textContent = String(message ?? '');
+                    copy.append(title, text);
+
+                    const actions = document.createElement('div');
+                    actions.className = 'sweet-alert-actions';
+                    const okButton = document.createElement('button');
+                    okButton.type = 'button';
+                    okButton.className = 'sweet-alert-button';
+                    okButton.textContent = options.confirmText || 'OK';
+                    actions.appendChild(okButton);
+
+                    body.append(icon, copy);
+                    card.append(bar, body, actions);
+                    backdrop.appendChild(card);
+                    document.body.appendChild(backdrop);
+                    window.lucide?.createIcons();
+                    okButton.focus();
+
+                    okButton.addEventListener('click', () => closeAlert(backdrop, resolve));
+                    backdrop.addEventListener('click', event => {
+                        if (event.target === backdrop) {
+                            closeAlert(backdrop, resolve);
+                        }
+                    });
+                    document.addEventListener('keydown', function onKeydown(event) {
+                        if (event.key !== 'Escape' && event.key !== 'Enter') return;
+                        document.removeEventListener('keydown', onKeydown);
+                        if (document.body.contains(backdrop)) {
+                            closeAlert(backdrop, resolve);
+                        }
+                    });
+                });
+            };
+
+            window.alert = message => {
+                window.showSweetAlert(message);
+            };
+        })();
+
+        const titles = {
+            dashboard: 'Dashboard',
+            profile: 'Profile',
+            employees: 'Employees',
+            projects: 'Projects',
+            assign: 'Project Assignment'
+        };
+
+        const initialView = "projects";
+        const initialAssignMode = "list";
+        const assignmentProjects = [{"id":18,"name":"ERP-Module","client":"ram"}];
+        const assignmentEmployees = [{"id":3,"name":"bahi","user_id":"gt5g6u6","employee_status":"Employee","is_busy":true,"busy_projects":"client-dashboard"},{"id":2,"name":"Hasmath kathun","user_id":"89hiun","employee_status":"Employee","is_busy":true,"busy_projects":"client-dashboard"}];
+        const projectModuleCatalog = [{"id":1,"name":"Landing Page Design","isDefault":true,"sortOrder":1},{"id":2,"name":"Full Website (5 pages)","isDefault":true,"sortOrder":2},{"id":9,"name":"Website","isDefault":true,"sortOrder":3},{"id":3,"name":"SEO Setup","isDefault":true,"sortOrder":4},{"id":4,"name":"Social Media Campaign","isDefault":true,"sortOrder":5},{"id":5,"name":"Mobile App Module","isDefault":true,"sortOrder":6},{"id":6,"name":"ERP Module","isDefault":true,"sortOrder":7},{"id":7,"name":"Bug Fix Minor","isDefault":true,"sortOrder":8},{"id":8,"name":"Bug Fix Major","isDefault":true,"sortOrder":9}];
+        const employeeProfiles = [{"id":3,"serial":1,"name":"bahi","initials":"B","phone":"8098429679","company_email":"bahima135@gmail.com","personal_email":"bahima135@gmail.com","blood_group":"B-","marital_status":"Unmarried","profile_photo":"","address":"87a.b\r\nrajapalayam\r\nvirudunagar","date_of_birth":"2006-12-09","joining_date":"2026-05-21","user_id":"gt5g6u6","plain_password":"KKLRVVxFkS","coins":340.5,"coins_display":"340.50","stored_coins":0,"employee_status":"Employee","employee_status_label":"Employee"},{"id":2,"serial":2,"name":"Hasmath kathun","initials":"HK","phone":"9791992539","company_email":"hasmathhachu@gmail.com","personal_email":"hasmathhachu@gmail.com","blood_group":"A+","marital_status":"Unmarried","profile_photo":"","address":"mj","date_of_birth":"2026-05-21","joining_date":"2026-05-21","user_id":"89hiun","plain_password":"twNvTFHdWE","coins":739.5,"coins_display":"739.50","stored_coins":0,"employee_status":"Employee","employee_status_label":"Employee"}];
+        const employeeProfileMap = new Map(employeeProfiles.map(employee => [String(employee.id), employee]));
+        const projectProfiles = [{"id":19,"client_id":1,"project_name":"client-dashboard","quotation":"720000.00","quotation_display":"₹720,000","start_date":"2026-05-21T15:47","start_date_display":"2026-05-21 03:47 PM","deadline":"2026-06-04","client_name":"ram","mobile_no":"9334565676","email":"bahima135@gmail.com","address":"413 A.B\r\n\r\nVIRUDHUNAGAR","description":"erp with website","assigned_to":"bahi, Hasmath kathun","status_label":"Ongoing","status_class":"is-ongoing","modules":[{"id":9,"module_id":6,"module_catalog_name":"ERP Module","module_name":"ERP Module","module_amount":"700000.00","module_amount_display":"₹700,000"},{"id":10,"module_id":2,"module_catalog_name":"Full Website (5 pages)","module_name":"Full Website (5 pages)","module_amount":"20000.00","module_amount_display":"₹20,000"}]},{"id":18,"client_id":1,"project_name":"ERP-Module","quotation":"9000010000.00","quotation_display":"₹9,000,010,000","start_date":"2026-05-21T14:27","start_date_display":"2026-05-21 02:27 PM","deadline":"2026-08-06","client_name":"ram","mobile_no":"9334565676","email":"bahima135@gmail.com","address":"413 A.B\r\n\r\nVIRUDHUNAGAR","description":"","assigned_to":"","status_label":"Unassigned","status_class":"is-unassigned","modules":[{"id":7,"module_id":2,"module_catalog_name":"Full Website (5 pages)","module_name":"Full Website (5 pages)","module_amount":"10000.00","module_amount_display":"₹10,000"},{"id":8,"module_id":6,"module_catalog_name":"ERP Module","module_name":"ERP Module","module_amount":"9000000000.00","module_amount_display":"₹9,000,000,000"}]}];
+        const projectProfileMap = new Map(projectProfiles.map(project => [String(project.id), project]));
+        const panels = document.querySelectorAll('.view-panel');
+        const navButtons = document.querySelectorAll('.nav-button');
+        const pageTitle = document.getElementById('page-title');
+
+        function showView(view) {
+            panels.forEach(panel => panel.classList.toggle('active', panel.id === `${view}-view`));
+            navButtons.forEach(button => {
+                const active = button.dataset.view === view;
+                button.classList.toggle('bg-indigo-50', active);
+                button.classList.toggle('text-indigo-600', active);
+                button.classList.toggle('shadow-sm', active);
+                button.classList.toggle('text-slate-600', !active);
+                button.classList.toggle('hover:bg-slate-50', !active);
+            });
+            pageTitle.textContent = titles[view] ?? 'Dashboard';
+            const url = new URL(window.location.href);
+            url.searchParams.set('view', view);
+            if (view !== 'assign') {
+                url.searchParams.delete('mode');
+            }
+            window.history.replaceState({}, '', url);
+        }
+
+        function showAssignMode(mode) {
+            const listPanel = document.getElementById('assign-list-panel');
+            const formPanel = document.getElementById('assign-form-panel');
+            if (!listPanel || !formPanel) return;
+
+            listPanel.classList.toggle('hidden', mode !== 'list');
+            formPanel.classList.toggle('hidden', mode !== 'form');
+
+            const url = new URL(window.location.href);
+            url.searchParams.set('view', 'assign');
+            if (mode === 'list') {
+                url.searchParams.delete('mode');
+            } else {
+                url.searchParams.set('mode', mode);
+            }
+            window.history.replaceState({}, '', url);
+        }
+
+        navButtons.forEach(button => button.addEventListener('click', () => {
+            showView(button.dataset.view);
+            if (button.dataset.view === 'assign') {
+                showAssignMode('list');
+            }
+        }));
+        showView(initialView);
+        if (initialView === 'assign') {
+            showAssignMode(initialAssignMode);
+        }
+
+        document.querySelectorAll('[data-assign-mode]').forEach(button => {
+            button.addEventListener('click', () => {
+                showView('assign');
+                showAssignMode(button.dataset.assignMode);
+            });
+        });
+
+        const profileDetailsPanel = document.querySelector('[data-profile-details-panel]');
+        const profileEditPanel = document.querySelector('[data-profile-edit-panel]');
+        const profileEditFooter = document.querySelector('[data-profile-edit-footer]');
+        const profileModalTitle = document.querySelector('[data-profile-modal-title]');
+        const profileModalSubtitle = document.querySelector('[data-profile-modal-subtitle]');
+        const profileForm = document.querySelector('#profile-modal form');
+        const projectModal = document.getElementById('project-modal');
+        const projectForm = projectModal?.querySelector('form');
+        const projectModalTitle = projectModal?.querySelector('[data-project-modal-title]');
+        const projectSubmit = projectModal?.querySelector('[data-project-submit]');
+        const projectViewModal = document.getElementById('project-view-modal');
+        const projectDeleteConfirmModal = document.getElementById('project-delete-confirm-modal');
+        const projectDeleteName = projectDeleteConfirmModal?.querySelector('[data-delete-project-name]');
+        const projectDeleteConfirmButton = projectDeleteConfirmModal?.querySelector('[data-confirm-project-delete]');
+        let pendingProjectDeleteForm = null;
+        let projectModuleOptions = [...projectModuleCatalog];
+        let selectedProjectModules = [];
+        const projectModulePicker = projectModal?.querySelector('[data-project-module-picker]');
+        const projectModuleTrigger = projectModal?.querySelector('[data-project-module-trigger]');
+        const projectModuleMenu = projectModal?.querySelector('[data-project-module-menu]');
+        const projectModuleSummary = projectModal?.querySelector('[data-project-module-summary]');
+        const projectModuleOptionsContainer = projectModal?.querySelector('[data-project-module-options]');
+        const projectModuleSelected = projectModal?.querySelector('[data-project-module-selected]');
+        const projectModulesPayload = projectModal?.querySelector('[data-project-modules-payload]');
+        const projectModuleNew = projectModal?.querySelector('[data-project-module-new]');
+        const projectModuleNewName = projectModal?.querySelector('[data-project-module-new-name]');
+        const projectModuleDetailModal = document.getElementById('project-module-detail-modal');
+        const moduleDetailTitle = projectModuleDetailModal?.querySelector('[data-module-detail-title]');
+        const moduleDetailIndex = projectModuleDetailModal?.querySelector('[data-module-detail-index]');
+        const moduleDetailName = projectModuleDetailModal?.querySelector('[data-module-detail-name]');
+        const moduleDetailAmount = projectModuleDetailModal?.querySelector('[data-module-detail-amount]');
+
+        function setProfileModalMode(mode) {
+            const isEditing = mode === 'edit';
+            profileDetailsPanel?.classList.toggle('hidden', isEditing);
+            profileEditPanel?.classList.toggle('hidden', !isEditing);
+            profileEditFooter?.classList.toggle('hidden', !isEditing);
+
+            if (profileModalTitle) {
+                profileModalTitle.textContent = isEditing ? 'Edit Admin Profile' : 'Admin Details';
+            }
+
+            if (profileModalSubtitle) {
+                profileModalSubtitle.textContent = isEditing
+                    ? 'Update profile details and login password.'
+                    : 'View admin contact and account details.';
+            }
+
+            if (isEditing) {
+                window.setTimeout(() => {
+                    profileEditPanel?.querySelector('input, textarea')?.focus();
+                }, 80);
+            } else {
+                profileForm?.reset();
+            }
+        }
+
+        function setProjectValue(selector, value) {
+            const target = projectModal?.querySelector(selector);
+            if (target) target.value = value ?? '';
+        }
+
+        function moduleOptionKey(value) {
+            return String(value ?? '').trim().toLowerCase();
+        }
+
+        function normalizeProjectModuleOption(option) {
+            return {
+                id: option?.id === null || option?.id === undefined ? null : Number(option.id),
+                name: String(option?.name ?? option?.module_name ?? '').trim(),
+                isDefault: Boolean(option?.isDefault),
+                sortOrder: Number(option?.sortOrder ?? 999)
+            };
+        }
+
+        function ensureProjectModuleOption(option) {
+            const normalized = normalizeProjectModuleOption(option);
+            if (!normalized.name) return;
+
+            const exists = projectModuleOptions.some(existing =>
+                (normalized.id !== null && Number(existing.id) === Number(normalized.id)) ||
+                moduleOptionKey(existing.name) === moduleOptionKey(normalized.name)
+            );
+
+            if (!exists) {
+                projectModuleOptions.push(normalized);
+            }
+        }
+
+        function selectedProjectModuleIndex(moduleId, moduleName) {
+            const nameKey = moduleOptionKey(moduleName);
+
+            return selectedProjectModules.findIndex(module =>
+                (moduleId !== null && module.moduleId !== null && Number(module.moduleId) === Number(moduleId)) ||
+                moduleOptionKey(module.moduleName) === nameKey
+            );
+        }
+
+        function formatPlainMoney(value) {
+            return new Intl.NumberFormat('en-IN', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(Number(value) || 0);
+        }
+
+        function syncProjectModulesPayload() {
+            if (projectModulesPayload) {
+                projectModulesPayload.value = JSON.stringify(selectedProjectModules.map(module => ({
+                    moduleId: module.moduleId,
+                    moduleName: module.moduleName,
+                    name: module.name,
+                    amount: module.amount
+                })));
+            }
+        }
+
+        function updateProjectValueFromModules() {
+            const quotationInput = projectModal?.querySelector('[data-project-quotation]');
+            if (!quotationInput || selectedProjectModules.length === 0) return;
+
+            const total = selectedProjectModules.reduce((sum, module) => sum + (Number(module.amount) || 0), 0);
+            quotationInput.value = total.toFixed(2);
+        }
+
+        function renderProjectModulePicker() {
+            if (!projectModuleOptionsContainer) return;
+
+            projectModuleOptions.sort((a, b) => {
+                if (a.sortOrder !== b.sortOrder) return a.sortOrder - b.sortOrder;
+                if (a.isDefault !== b.isDefault) return a.isDefault ? -1 : 1;
+                return a.name.localeCompare(b.name);
+            });
+
+            projectModuleOptionsContainer.innerHTML = projectModuleOptions.map(module => {
+                const moduleId = module.id === null || module.id === undefined ? '' : String(module.id);
+                const selected = selectedProjectModuleIndex(module.id ?? null, module.name) !== -1 ? 'checked' : '';
+
+                return `
+                    <label class="project-module-option">
+                        <input type="checkbox" data-project-module-option value="${escapeHtml(moduleId)}" data-module-name="${escapeHtml(module.name)}" ${selected}>
+                        <span>${escapeHtml(module.name)}</span>
+                    </label>
+                `;
+            }).join('');
+
+            window.lucide?.createIcons();
+        }
+
+        function renderSelectedProjectModules() {
+            if (!projectModuleSummary || !projectModuleSelected) return;
+
+            if (selectedProjectModules.length === 0) {
+                projectModuleSummary.textContent = 'Choose modules...';
+                projectModuleSelected.innerHTML = '';
+                syncProjectModulesPayload();
+                return;
+            }
+
+            const names = selectedProjectModules.map(module => module.name || module.moduleName);
+            projectModuleSummary.textContent = names.length <= 2
+                ? names.join(', ')
+                : `${names.slice(0, 2).join(', ')} +${names.length - 2}`;
+
+            projectModuleSelected.innerHTML = selectedProjectModules.map((module, index) => {
+                const amount = Number(module.amount) > 0 ? `₹${formatPlainMoney(module.amount)}` : 'Add amount';
+
+                return `
+                    <button type="button" class="project-module-chip" data-edit-project-module="${index}" title="Edit module amount">
+                        <span>${escapeHtml(module.name || module.moduleName)}</span>
+                        <strong>${escapeHtml(amount)}</strong>
+                        <i data-lucide="square-pen" class="h-4 w-4"></i>
+                    </button>
+                `;
+            }).join('');
+
+            syncProjectModulesPayload();
+            window.lucide?.createIcons();
+        }
+
+        function openProjectModuleDetail(index) {
+            const module = selectedProjectModules[index];
+            if (!module || !projectModuleDetailModal) return;
+
+            if (moduleDetailTitle) {
+                moduleDetailTitle.textContent = module.moduleName;
+            }
+            if (moduleDetailIndex) {
+                moduleDetailIndex.value = String(index);
+            }
+            if (moduleDetailName) {
+                moduleDetailName.value = module.name || module.moduleName;
+            }
+            if (moduleDetailAmount) {
+                moduleDetailAmount.value = module.amount || '';
+            }
+
+            projectModuleDetailModal.classList.remove('hidden');
+            projectModuleDetailModal.classList.add('flex');
+            window.setTimeout(() => moduleDetailAmount?.focus(), 80);
+        }
+
+        function closeProjectModuleDetail() {
+            projectModuleDetailModal?.classList.add('hidden');
+            projectModuleDetailModal?.classList.remove('flex');
+        }
+
+        function saveProjectModuleDetail() {
+            const index = Number(moduleDetailIndex?.value ?? -1);
+            const module = selectedProjectModules[index];
+            if (!module) return;
+
+            const name = String(moduleDetailName?.value ?? '').trim().replace(/\s+/g, ' ');
+            const amount = String(moduleDetailAmount?.value ?? '').trim();
+
+            if (name.length < 2 || !/[\p{L}\p{N}]/u.test(name)) {
+                window.alert('Enter a valid module name.');
+                moduleDetailName?.focus();
+                return;
+            }
+
+            if (amount === '' || Number(amount) < 0) {
+                window.alert('Enter a valid module amount.');
+                moduleDetailAmount?.focus();
+                return;
+            }
+
+            module.name = name;
+            if (module.moduleId === null) {
+                module.moduleName = name;
+                ensureProjectModuleOption({ id: null, name });
+                renderProjectModulePicker();
+            }
+            module.amount = Number(amount).toFixed(2);
+            renderSelectedProjectModules();
+            updateProjectValueFromModules();
+            closeProjectModuleDetail();
+        }
+
+        function setProjectModuleMenuOpen(isOpen) {
+            projectModuleMenu?.classList.toggle('hidden', !isOpen);
+            projectModuleTrigger?.setAttribute('aria-expanded', String(isOpen));
+        }
+
+        function resetProjectModules(modules = []) {
+            selectedProjectModules = [];
+
+            modules.forEach(module => {
+                const moduleId = module.module_id ?? module.moduleId ?? null;
+                const moduleName = module.module_catalog_name ?? module.moduleName ?? module.module_name ?? module.name ?? '';
+                ensureProjectModuleOption({ id: moduleId, name: moduleName });
+                selectedProjectModules.push({
+                    moduleId: moduleId === null ? null : Number(moduleId),
+                    moduleName: String(moduleName),
+                    name: String(module.module_name ?? module.name ?? moduleName),
+                    amount: String(module.module_amount ?? module.amount ?? '')
+                });
+            });
+
+            renderProjectModulePicker();
+            renderSelectedProjectModules();
+            setProjectModuleMenuOpen(false);
+            projectModuleNew?.classList.add('hidden');
+            if (projectModuleNewName) projectModuleNewName.value = '';
+        }
+
+        function addProjectModuleOption(name) {
+            const cleanName = String(name ?? '').trim().replace(/\s+/g, ' ');
+
+            if (cleanName.length < 2 || !/[\p{L}\p{N}]/u.test(cleanName)) {
+                window.alert('Enter a valid module name.');
+                projectModuleNewName?.focus();
+                return;
+            }
+
+            ensureProjectModuleOption({ id: null, name: cleanName });
+
+            if (selectedProjectModuleIndex(null, cleanName) === -1) {
+                selectedProjectModules.push({
+                    moduleId: null,
+                    moduleName: cleanName,
+                    name: cleanName,
+                    amount: ''
+                });
+                renderSelectedProjectModules();
+                openProjectModuleDetail(selectedProjectModules.length - 1);
+            }
+
+            renderProjectModulePicker();
+            if (projectModuleNewName) projectModuleNewName.value = '';
+            projectModuleNew?.classList.add('hidden');
+        }
+
+        function validateProjectModulesBeforeSubmit() {
+            const missingIndex = selectedProjectModules.findIndex(module => {
+                const amount = String(module.amount ?? '').trim();
+                return String(module.name ?? '').trim() === '' || amount === '' || Number(amount) < 0;
+            });
+
+            if (missingIndex === -1) {
+                syncProjectModulesPayload();
+                updateProjectValueFromModules();
+                return true;
+            }
+
+            openProjectModuleDetail(missingIndex);
+            return false;
+        }
+
+        function setProjectModalMode(mode, project = null) {
+            const isEditing = mode === 'edit';
+
+            if (!isEditing) {
+                projectForm?.reset();
+            }
+
+            if (projectModalTitle) {
+                projectModalTitle.textContent = isEditing ? 'Edit Project' : 'Add New Project';
+            }
+
+            if (projectSubmit) {
+                projectSubmit.textContent = isEditing ? 'Save Changes' : 'Create Project';
+            }
+
+            setProjectValue('[data-project-action]', isEditing ? 'update_project' : 'add_project');
+            setProjectValue('[data-project-id]', isEditing ? project?.id : '');
+            setProjectValue('[data-project-name]', isEditing ? project?.project_name : '');
+            setProjectValue('[data-project-quotation]', isEditing ? project?.quotation : '');
+            setProjectValue('[data-project-start-date]', isEditing ? project?.start_date : '');
+            setProjectValue('[data-project-deadline]', isEditing ? project?.deadline : '');
+            setProjectValue('[data-project-client-name]', isEditing ? project?.client_name : '');
+            setProjectValue('[data-project-mobile-no]', isEditing ? project?.mobile_no : '');
+            setProjectValue('[data-project-email]', isEditing ? project?.email : '');
+            setProjectValue('[data-project-address]', isEditing ? project?.address : '');
+            setProjectValue('[data-project-description]', isEditing ? project?.description : '');
+            resetProjectModules(isEditing ? project?.modules ?? [] : []);
+        }
+
+        function openProjectEdit(projectId) {
+            const project = projectProfileMap.get(String(projectId));
+            if (!project) return;
+
+            setProjectModalMode('edit', project);
+            openModalById('project-modal');
+            projectModal?.querySelector('[data-project-name]')?.focus();
+        }
+
+        function projectDisplayValue(value, fallback = 'NA') {
+            return value === null || value === undefined || String(value).trim() === '' ? fallback : String(value);
+        }
+
+        function setProjectViewText(selector, value, fallback = 'NA') {
+            const target = projectViewModal?.querySelector(selector);
+            if (target) {
+                target.textContent = projectDisplayValue(value, fallback);
+            }
+        }
+
+        function renderProjectViewModules(modules = []) {
+            const target = projectViewModal?.querySelector('[data-project-view-modules]');
+            if (!target) return;
+
+            if (!Array.isArray(modules) || modules.length === 0) {
+                target.textContent = 'NA';
+                return;
+            }
+
+            target.innerHTML = modules.map(module => `
+                <span>
+                    <strong>${escapeHtml(module.module_name || module.name || 'Module')}</strong>
+                    <em>${escapeHtml(module.module_amount_display || `₹${formatPlainMoney(module.module_amount || module.amount || 0)}`)}</em>
+                </span>
+            `).join('');
+        }
+
+        function openProjectView(projectId) {
+            const project = projectProfileMap.get(String(projectId));
+            if (!project || !projectViewModal) return;
+
+            setProjectViewText('[data-project-view-name]', project.project_name);
+            setProjectViewText('[data-project-view-client-subtitle]', `Client: ${projectDisplayValue(project.client_name)}`, 'Client: NA');
+            setProjectViewText('[data-project-view-client]', project.client_name);
+            setProjectViewText('[data-project-view-assigned]', project.assigned_to);
+            setProjectViewText('[data-project-view-mobile]', project.mobile_no);
+            setProjectViewText('[data-project-view-email]', project.email);
+            setProjectViewText('[data-project-view-quotation]', project.quotation_display);
+            setProjectViewText('[data-project-view-deadline]', project.deadline);
+            setProjectViewText('[data-project-view-start]', project.start_date_display);
+            setProjectViewText('[data-project-view-id]', project.id);
+            setProjectViewText('[data-project-view-address]', project.address);
+            setProjectViewText('[data-project-view-description]', project.description);
+            renderProjectViewModules(project.modules);
+
+            const status = projectViewModal.querySelector('[data-project-view-status]');
+            if (status) {
+                status.textContent = projectDisplayValue(project.status_label, 'Unassigned');
+                status.className = `project-status-badge ${project.status_class || 'is-unassigned'}`;
+            }
+
+            openModalById('project-view-modal');
+        }
+
+        function closeProjectDeleteConfirm() {
+            projectDeleteConfirmModal?.classList.add('hidden');
+            projectDeleteConfirmModal?.classList.remove('flex');
+            pendingProjectDeleteForm = null;
+        }
+
+        function openProjectDeleteConfirm(form, projectName) {
+            pendingProjectDeleteForm = form;
+            if (projectDeleteName) {
+                projectDeleteName.textContent = projectName;
+            }
+            projectDeleteConfirmModal?.classList.remove('hidden');
+            projectDeleteConfirmModal?.classList.add('flex');
+        }
+
+        projectModuleTrigger?.addEventListener('click', () => {
+            setProjectModuleMenuOpen(projectModuleMenu?.classList.contains('hidden') ?? true);
+        });
+
+        projectModuleOptionsContainer?.addEventListener('change', event => {
+            const checkbox = event.target.closest('[data-project-module-option]');
+            if (!checkbox) return;
+
+            const moduleId = checkbox.value === '' ? null : Number(checkbox.value);
+            const moduleName = checkbox.dataset.moduleName || '';
+            const existingIndex = selectedProjectModuleIndex(moduleId, moduleName);
+
+            if (checkbox.checked) {
+                if (existingIndex === -1) {
+                    selectedProjectModules.push({
+                        moduleId,
+                        moduleName,
+                        name: moduleName,
+                        amount: ''
+                    });
+                    renderSelectedProjectModules();
+                    openProjectModuleDetail(selectedProjectModules.length - 1);
+                }
+            } else if (existingIndex !== -1) {
+                selectedProjectModules.splice(existingIndex, 1);
+                renderSelectedProjectModules();
+            }
+
+            renderProjectModulePicker();
+            updateProjectValueFromModules();
+        });
+
+        projectModuleSelected?.addEventListener('click', event => {
+            const editButton = event.target.closest('[data-edit-project-module]');
+            if (!editButton) return;
+            openProjectModuleDetail(Number(editButton.dataset.editProjectModule));
+        });
+
+        projectModal?.querySelector('[data-project-module-add-toggle]')?.addEventListener('click', () => {
+            projectModuleNew?.classList.toggle('hidden');
+            if (!projectModuleNew?.classList.contains('hidden')) {
+                projectModuleNewName?.focus();
+            }
+        });
+
+        projectModal?.querySelector('[data-project-module-add]')?.addEventListener('click', () => {
+            addProjectModuleOption(projectModuleNewName?.value);
+        });
+
+        projectModuleNewName?.addEventListener('keydown', event => {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                addProjectModuleOption(projectModuleNewName.value);
+            }
+        });
+
+        document.querySelectorAll('[data-module-detail-close]').forEach(button => {
+            button.addEventListener('click', closeProjectModuleDetail);
+        });
+
+        projectModuleDetailModal?.addEventListener('click', event => {
+            if (event.target === projectModuleDetailModal) {
+                closeProjectModuleDetail();
+            }
+        });
+
+        projectModuleDetailModal?.querySelector('[data-module-detail-save]')?.addEventListener('click', saveProjectModuleDetail);
+
+        projectForm?.addEventListener('submit', event => {
+            if (!validateProjectModulesBeforeSubmit()) {
+                event.preventDefault();
+            }
+        });
+
+        document.addEventListener('click', event => {
+            if (!projectModulePicker || !projectModuleMenu) return;
+            if (!projectModulePicker.contains(event.target)) {
+                setProjectModuleMenuOpen(false);
+            }
+        });
+
+        resetProjectModules([]);
+
+        document.querySelectorAll('[data-open-modal]').forEach(button => {
+            button.addEventListener('click', () => {
+                const modal = document.getElementById(button.dataset.openModal);
+                if (button.dataset.openModal === 'profile-modal') {
+                    setProfileModalMode(button.dataset.profileOpenMode ?? 'view');
+                }
+                if (button.dataset.openModal === 'project-modal') {
+                    setProjectModalMode('add');
+                }
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                const modalBody = modal.querySelector('.modal-body');
+                if (modalBody) modalBody.scrollTop = 0;
+            });
+        });
+
+        document.querySelectorAll('[data-profile-edit]').forEach(button => {
+            button.addEventListener('click', () => setProfileModalMode('edit'));
+        });
+
+        document.querySelectorAll('[data-profile-cancel-edit]').forEach(button => {
+            button.addEventListener('click', () => {
+                setProfileModalMode('view');
+                document.querySelector('#profile-modal .modal-body')?.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        document.querySelectorAll('[data-close-modal]').forEach(button => {
+            button.addEventListener('click', () => {
+                const modal = document.getElementById(button.dataset.closeModal);
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            });
+        });
+
+        document.querySelectorAll('.fixed.inset-0').forEach(modal => {
+            modal.addEventListener('click', event => {
+                if (event.target === modal) {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                }
+            });
+        });
+
+        function openModalById(id) {
+            const modal = document.getElementById(id);
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            const modalBody = modal.querySelector('.modal-body');
+            if (modalBody) modalBody.scrollTop = 0;
+        }
+
+        function valueOrDash(value, fallback = 'Not added') {
+            return value === null || value === undefined || String(value).trim() === '' ? fallback : String(value);
+        }
+
+        function formatProfileDate(value) {
+            if (!value) return 'Not added';
+            const [year, month, day] = String(value).split('-').map(Number);
+            if (!year || !month || !day) return value;
+            return new Intl.DateTimeFormat('en-GB', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric'
+            }).format(new Date(year, month - 1, day));
+        }
+
+        function formatCoinValue(value) {
+            const number = Number(value) || 0;
+            return new Intl.NumberFormat('en-IN', {
+                minimumFractionDigits: Number.isInteger(number) ? 0 : 2,
+                maximumFractionDigits: 2
+            }).format(number);
+        }
+
+        function setAvatarContent(target, photoPath, fallbackText, altText) {
+            if (!target) return;
+            const src = String(photoPath || '').trim();
+            if (src) {
+                target.innerHTML = `<img src="${escapeHtml(src)}" alt="${escapeHtml(altText || 'Profile picture')}">`;
+                return;
+            }
+            target.textContent = valueOrDash(fallbackText, 'E');
+        }
+
+        function setModalText(modal, selector, value) {
+            const target = modal.querySelector(selector);
+            if (target) target.textContent = value;
+        }
+
+        function openEmployeeView(employeeId) {
+            const employee = employeeProfileMap.get(String(employeeId));
+            const modal = document.getElementById('employee-view-modal');
+            if (!employee || !modal) return;
+
+            setAvatarContent(modal.querySelector('[data-view-avatar]'), employee.profile_photo, employee.initials, employee.name);
+            setModalText(modal, '[data-view-name]', valueOrDash(employee.name));
+            setModalText(modal, '[data-view-role]', valueOrDash(employee.employee_status_label));
+            setModalText(modal, '[data-view-company-email]', valueOrDash(employee.company_email));
+            setModalText(modal, '[data-view-personal-email]', valueOrDash(employee.personal_email));
+            setModalText(modal, '[data-view-blood-group]', valueOrDash(employee.blood_group));
+            setModalText(modal, '[data-view-marital-status]', valueOrDash(employee.marital_status));
+            setModalText(modal, '[data-view-phone]', valueOrDash(employee.phone));
+            setModalText(modal, '[data-view-address]', valueOrDash(employee.address));
+            setModalText(modal, '[data-view-date-of-birth]', formatProfileDate(employee.date_of_birth));
+            setModalText(modal, '[data-view-joining-date]', formatProfileDate(employee.joining_date));
+            setModalText(modal, '[data-view-user-id]', valueOrDash(employee.user_id));
+            setModalText(modal, '[data-view-employee-status]', valueOrDash(employee.employee_status_label));
+            setModalText(modal, '[data-view-password]', valueOrDash(employee.plain_password, 'Not saved'));
+            setModalText(modal, '[data-view-coins]', formatCoinValue(employee.coins));
+
+            openModalById('employee-view-modal');
+        }
+
+        function setEditValue(modal, selector, value) {
+            const target = modal.querySelector(selector);
+            if (target) target.value = value ?? '';
+        }
+
+        function openEmployeeEdit(employeeId) {
+            const employee = employeeProfileMap.get(String(employeeId));
+            const modal = document.getElementById('employee-update-modal');
+            if (!employee || !modal) return;
+
+            setEditValue(modal, '[data-edit-employee-id]', employee.id);
+            setEditValue(modal, '[data-edit-name]', employee.name);
+            setEditValue(modal, '[data-edit-user-id]', employee.user_id);
+            setEditValue(modal, '[data-edit-company-email]', employee.company_email);
+            setEditValue(modal, '[data-edit-personal-email]', employee.personal_email);
+            setEditValue(modal, '[data-edit-blood-group]', employee.blood_group);
+            setEditValue(modal, '[data-edit-marital-status]', employee.marital_status);
+            setEditValue(modal, '[data-edit-phone]', employee.phone);
+            setEditValue(modal, '[data-edit-coins]', employee.stored_coins ?? employee.coins ?? 0);
+            setEditValue(modal, '[data-edit-employee-status]', employee.employee_status);
+            setEditValue(modal, '[data-edit-date-of-birth]', employee.date_of_birth);
+            setEditValue(modal, '[data-edit-joining-date]', employee.joining_date);
+            setEditValue(modal, '[data-edit-password]', employee.plain_password);
+            setEditValue(modal, '[data-edit-address]', employee.address);
+            setAvatarContent(modal.querySelector('[data-edit-profile-photo-preview]'), employee.profile_photo, employee.initials, employee.name);
+            const photoInput = modal.querySelector('input[name="profile_photo"]');
+            if (photoInput) photoInput.value = '';
+
+            openModalById('employee-update-modal');
+        }
+
+        document.querySelectorAll('[data-employee-view]').forEach(button => {
+            button.addEventListener('click', () => openEmployeeView(button.dataset.employeeView));
+        });
+
+        document.querySelectorAll('[data-employee-edit]').forEach(button => {
+            button.addEventListener('click', () => openEmployeeEdit(button.dataset.employeeEdit));
+        });
+
+        document.querySelectorAll('[data-project-view]').forEach(button => {
+            button.addEventListener('click', () => openProjectView(button.dataset.projectView));
+        });
+
+        document.querySelectorAll('[data-project-edit]').forEach(button => {
+            button.addEventListener('click', () => openProjectEdit(button.dataset.projectEdit));
+        });
+
+        document.querySelectorAll('[data-project-delete-form]').forEach(form => {
+            form.addEventListener('submit', event => {
+                if (form.dataset.confirmed === 'true') {
+                    return;
+                }
+
+                event.preventDefault();
+                const row = form.closest('.project-row');
+                const projectName = row?.querySelector('[data-project-name-display]')?.textContent?.trim() || 'this project';
+                openProjectDeleteConfirm(form, projectName);
+            });
+        });
+
+        projectDeleteConfirmButton?.addEventListener('click', () => {
+            if (!pendingProjectDeleteForm) return;
+
+            pendingProjectDeleteForm.dataset.confirmed = 'true';
+            pendingProjectDeleteForm.submit();
+        });
+
+        document.querySelectorAll('[data-cancel-project-delete]').forEach(button => {
+            button.addEventListener('click', closeProjectDeleteConfirm);
+        });
+
+        function wireSearch(inputId, rowSelector) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            input.addEventListener('input', () => {
+                const term = input.value.toLowerCase();
+                document.querySelectorAll(rowSelector).forEach(row => {
+                    row.style.display = row.innerText.toLowerCase().includes(term) ? '' : 'none';
+                });
+            });
+        }
+
+        const employeeSearch = document.getElementById('employee-search');
+        const employeeStatusFilter = document.getElementById('employee-status-filter');
+        const employeeFilterEmpty = document.getElementById('employee-filter-empty');
+
+        function filterEmployees() {
+            const term = (employeeSearch?.value ?? '').toLowerCase();
+            const activity = employeeStatusFilter?.value ?? 'active';
+            let visibleCount = 0;
+
+            document.querySelectorAll('.employee-row').forEach(row => {
+                const matchesTerm = row.innerText.toLowerCase().includes(term);
+                const matchesActivity = activity === 'all' || row.dataset.employeeActivity === activity;
+                const isVisible = matchesTerm && matchesActivity;
+
+                row.classList.toggle('hidden', !isVisible);
+
+                if (isVisible) {
+                    visibleCount += 1;
+                    const serial = row.querySelector('[data-employee-serial]');
+                    if (serial) serial.textContent = String(visibleCount);
+                }
+            });
+
+            employeeFilterEmpty?.classList.toggle('hidden', visibleCount !== 0);
+        }
+
+        employeeSearch?.addEventListener('input', filterEmployees);
+        employeeStatusFilter?.addEventListener('change', filterEmployees);
+        filterEmployees();
+
+        wireSearch('project-search', '.project-row');
+
+        document.querySelectorAll('[data-auto-submit-photo]').forEach(input => {
+            input.addEventListener('change', () => {
+                if (input.files?.length > 0) {
+                    input.form?.submit();
+                }
+            });
+        });
+
+        const assignSearch = document.getElementById('assign-project-search');
+        const assignClientFilter = document.getElementById('assign-client-filter');
+
+        function filterAssignableProjects() {
+            const term = (assignSearch?.value ?? '').toLowerCase();
+            const client = assignClientFilter?.value ?? '';
+
+            document.querySelectorAll('.assignable-project-row').forEach(row => {
+                const matchesTerm = row.innerText.toLowerCase().includes(term);
+                const matchesClient = client === '' || row.dataset.client === client;
+                row.style.display = matchesTerm && matchesClient ? '' : 'none';
+            });
+        }
+
+        assignSearch?.addEventListener('input', filterAssignableProjects);
+        assignClientFilter?.addEventListener('change', filterAssignableProjects);
+        document.getElementById('assign-show-all')?.addEventListener('click', () => {
+            if (assignSearch) assignSearch.value = '';
+            if (assignClientFilter) assignClientFilter.value = '';
+            filterAssignableProjects();
+        });
+
+        const assignmentProjectSelect = document.getElementById('assignment-project-select');
+        const assignmentEmployeePicker = document.getElementById('assignment-employee-picker');
+        const assignmentEmployeeTrigger = document.getElementById('assignment-employee-trigger');
+        const assignmentEmployeeDropdown = document.getElementById('assignment-employee-dropdown');
+        const assignmentEmployeeSummary = document.getElementById('assignment-employee-summary');
+        const assignmentEmployeeCheckboxes = [...document.querySelectorAll('.assignment-employee-checkbox')];
+        const assignmentStartDate = document.getElementById('assignment-start-date');
+        const assignmentStartTime = document.getElementById('assignment-start-time');
+        const assignmentDeadline = document.getElementById('assignment-deadline');
+        const assignmentPreviewCopy = document.getElementById('assignment-preview-copy');
+        const assignmentPreviewRow = document.getElementById('assignment-preview-row');
+        const assignmentPreviewEmpty = document.getElementById('assignment-preview-empty');
+        const assignmentPreviewStatus = document.getElementById('assignment-preview-status');
+        const assignmentPreviewProject = document.getElementById('assignment-preview-project');
+        const assignmentPreviewEmployees = document.getElementById('assignment-preview-employees');
+        const assignmentPreviewStart = document.getElementById('assignment-preview-start');
+        const assignmentPreviewDeadline = document.getElementById('assignment-preview-deadline');
+        const assignmentPreviewSprint = document.getElementById('assignment-preview-sprint');
+
+        function getSelectedAssignmentEmployees() {
+            const selectedIds = assignmentEmployeeCheckboxes
+                .filter(checkbox => checkbox.checked)
+                .map(checkbox => Number(checkbox.value));
+
+            return assignmentEmployees.filter(employee => selectedIds.includes(employee.id));
+        }
+
+        function escapeHtml(value) {
+            return String(value).replace(/[&<>"']/g, character => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            }[character]));
+        }
+
+        function updateAssignmentEmployeeSummary() {
+            if (!assignmentEmployeeSummary) return;
+
+            const selectedEmployees = getSelectedAssignmentEmployees();
+            const selectedNames = selectedEmployees.map(employee => employee.name);
+            const visibleNames = selectedNames.slice(0, 2).join(', ');
+
+            assignmentEmployeeSummary.textContent = selectedNames.length === 0
+                ? 'Select employees...'
+                : selectedNames.length <= 2
+                    ? visibleNames
+                    : `${visibleNames} +${selectedNames.length - 2}`;
+            assignmentEmployeeSummary.title = selectedNames.join(', ');
+            assignmentEmployeeSummary.classList.toggle('text-slate-400', selectedEmployees.length === 0);
+            assignmentEmployeeSummary.classList.toggle('text-slate-700', selectedEmployees.length > 0);
+        }
+
+        function setAssignmentEmployeeDropdownOpen(isOpen) {
+            if (!assignmentEmployeeDropdown) return;
+            assignmentEmployeeDropdown.classList.toggle('hidden', !isOpen);
+            assignmentEmployeeTrigger?.setAttribute('aria-expanded', String(isOpen));
+        }
+
+        function updateAssignmentSprintLink(selectedProject, selectedEmployees) {
+            if (!assignmentPreviewSprint) return;
+
+            const canOpen = Boolean(selectedProject);
+            assignmentPreviewSprint.classList.toggle('is-disabled', !canOpen);
+            assignmentPreviewSprint.setAttribute('aria-disabled', String(!canOpen));
+            assignmentPreviewSprint.title = canOpen ? 'Configure sprint' : 'Choose a project first';
+
+            if (!canOpen) {
+                assignmentPreviewSprint.href = '#';
+                return;
+            }
+
+            const params = new URLSearchParams({
+                project_id: String(selectedProject.id),
+                mode: 'edit'
+            });
+            assignmentPreviewSprint.href = `sprint_config.php?${params.toString()}`;
+        }
+
+        function renderAssignmentPreview() {
+            if (!assignmentPreviewRow || !assignmentPreviewEmpty) return;
+
+            const selectedProject = assignmentProjects.find(project => project.id === Number(assignmentProjectSelect?.value));
+            const selectedEmployees = getSelectedAssignmentEmployees();
+            const hasCoreSelection = Boolean(selectedProject);
+            const hasCompleteSchedule = Boolean(assignmentStartDate?.value && assignmentStartTime?.value && assignmentDeadline?.value);
+
+            updateAssignmentSprintLink(selectedProject, selectedEmployees);
+            assignmentPreviewRow.classList.toggle('hidden', !hasCoreSelection);
+            assignmentPreviewEmpty.classList.toggle('hidden', hasCoreSelection);
+
+            if (!hasCoreSelection) {
+                if (assignmentPreviewCopy) {
+                    assignmentPreviewCopy.textContent = 'Select a project and schedule to see the preview.';
+                }
+                return;
+            }
+
+            if (assignmentPreviewCopy) {
+                assignmentPreviewCopy.textContent = hasCompleteSchedule
+                    ? 'Review the assignment before saving.'
+                    : 'Add the schedule to finish the assignment.';
+            }
+
+            if (assignmentPreviewStatus) {
+                assignmentPreviewStatus.textContent = hasCompleteSchedule ? 'Ready to save' : 'In progress';
+                assignmentPreviewStatus.classList.toggle('is-ready', hasCompleteSchedule);
+            }
+
+            if (assignmentPreviewProject) {
+                assignmentPreviewProject.textContent = selectedProject.name;
+            }
+
+            if (assignmentPreviewEmployees) {
+                const visibleEmployees = selectedEmployees.slice(0, 3);
+                const hiddenCount = selectedEmployees.length - visibleEmployees.length;
+                const avatars = visibleEmployees
+                    .map(employee => `<span class="assignment-preview-avatar" title="${escapeHtml(employee.name)}">${escapeHtml(employee.name.split(/\\s+/).map(part => part[0]).slice(0, 2).join('').toUpperCase())}</span>`)
+                    .join('');
+                const more = hiddenCount > 0
+                    ? `<span class="assignment-preview-avatar assignment-preview-more">+${hiddenCount}</span>`
+                    : '';
+                const names = selectedEmployees.map(employee => employee.name).join(', ');
+
+                assignmentPreviewEmployees.innerHTML = `
+                    <span class="assignment-preview-avatars">${avatars}${more}</span>
+                    <span class="assignment-preview-names">${escapeHtml(names)}</span>
+                `;
+            }
+
+            if (assignmentPreviewStart) {
+                const startDate = assignmentStartDate?.value || '—';
+                const startTime = assignmentStartTime?.value || '—';
+                assignmentPreviewStart.textContent = `${startDate} ${startTime}`;
+            }
+
+            if (assignmentPreviewDeadline) {
+                assignmentPreviewDeadline.textContent = assignmentDeadline?.value || '—';
+            }
+        }
+
+        assignmentEmployeeTrigger?.addEventListener('click', () => {
+            setAssignmentEmployeeDropdownOpen(assignmentEmployeeDropdown?.classList.contains('hidden') ?? true);
+        });
+
+        assignmentPreviewSprint?.addEventListener('click', event => {
+            if (assignmentPreviewSprint.getAttribute('aria-disabled') === 'true') {
+                event.preventDefault();
+            }
+        });
+
+        assignmentEmployeeCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', () => {
+                updateAssignmentEmployeeSummary();
+                renderAssignmentPreview();
+            });
+        });
+
+        [assignmentProjectSelect, assignmentStartDate, assignmentStartTime, assignmentDeadline].forEach(input => {
+            input?.addEventListener('input', () => {
+                if (input === assignmentStartDate && assignmentDeadline) {
+                    assignmentDeadline.min = assignmentStartDate.value;
+                }
+                renderAssignmentPreview();
+            });
+        });
+
+        document.addEventListener('click', event => {
+            if (!assignmentEmployeePicker || !assignmentEmployeeDropdown) return;
+            if (!assignmentEmployeePicker.contains(event.target)) {
+                setAssignmentEmployeeDropdownOpen(false);
+            }
+        });
+
+        updateAssignmentEmployeeSummary();
+        renderAssignmentPreview();
+
+        document.querySelectorAll('[data-name-field]').forEach(input => {
+            input.addEventListener('input', () => {
+                input.value = input.value.replace(/[^\p{L}\p{M}\s.'-]/gu, '').replace(/\s{2,}/g, ' ');
+            });
+        });
+
+        document.querySelectorAll('[data-mobile-field]').forEach(input => {
+            input.addEventListener('input', () => {
+                input.value = input.value.replace(/\D/g, '').slice(0, 10);
+            });
+        });
+
+        function exportTable(tableId, filename) {
+            const rows = [...document.querySelectorAll(`#${tableId} tr`)]
+                .map(row => [...row.children].map(cell => `"${cell.innerText.replace(/"/g, '""')}"`).join(','))
+                .join('\n');
+            const blob = new Blob([rows], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = filename;
+            link.click();
+            URL.revokeObjectURL(link.href);
+        }
+
+        document.querySelectorAll('[data-export]').forEach(button => {
+            button.addEventListener('click', () => {
+                const type = button.dataset.export;
+                exportTable(`${type}-table`, `${type}.csv`);
+            });
+        });
+
+        lucide.createIcons();
+    </script>
+</body>
+</html>
+

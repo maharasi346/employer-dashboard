@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 72" role="img" aria-label="Coins">
+  <defs>
+    <linearGradient id="coinFace" x1="20" y1="8" x2="72" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff7a8"/>
+      <stop offset=".45" stop-color="#facc15"/>
+      <stop offset="1" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="coinEdge" x1="16" y1="44" x2="78" y2="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f59e0b"/>
+      <stop offset="1" stop-color="#b45309"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="34" cy="45" rx="26" ry="16" fill="url(#coinEdge)" opacity=".9"/>
+  <ellipse cx="34" cy="37" rx="26" ry="16" fill="url(#coinFace)" stroke="#a16207" stroke-width="2"/>
+  <ellipse cx="63" cy="46" rx="25" ry="15" fill="url(#coinEdge)" opacity=".92"/>
+  <ellipse cx="63" cy="38" rx="25" ry="15" fill="url(#coinFace)" stroke="#a16207" stroke-width="2"/>
+  <ellipse cx="49" cy="32" rx="28" ry="17" fill="url(#coinEdge)" opacity=".9"/>
+  <ellipse cx="49" cy="24" rx="28" ry="17" fill="url(#coinFace)" stroke="#a16207" stroke-width="2"/>
+  <path d="M33 24l8 6 8-12 8 12 8-6-3 14H36l-3-14z" fill="#fde047" stroke="#a16207" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M38 42h22" stroke="#a16207" stroke-width="3" stroke-linecap="round"/>
+  <path d="M74 18l2.6 5.5 5.8 2.2-5.8 2.2L74 33.5l-2.6-5.6-5.8-2.2 5.8-2.2L74 18z" fill="#fff7ed"/>
+</svg>

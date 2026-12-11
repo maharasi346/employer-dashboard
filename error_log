@@ -1,0 +1,4 @@
+[26-May-2026 09:34:41 UTC] Admin authentication error: SQLSTATE[28000]: Invalid authorization specification: 1045 Access denied for user 'project_points'@'sxb1plmcpnl510469.prod.sxb1.secureserver.net' (using password: YES)
+[26-May-2026 09:34:41 UTC] Employee authentication error: SQLSTATE[28000]: Invalid authorization specification: 1045 Access denied for user 'project_points'@'sxb1plmcpnl510469.prod.sxb1.secureserver.net' (using password: YES)
+[26-May-2026 09:35:08 UTC] Admin authentication error: SQLSTATE[28000]: Invalid authorization specification: 1045 Access denied for user 'project_points'@'sxb1plmcpnl510469.prod.sxb1.secureserver.net' (using password: YES)
+[26-May-2026 09:35:08 UTC] Employee authentication error: SQLSTATE[28000]: Invalid authorization specification: 1045 Access denied for user 'project_points'@'sxb1plmcpnl510469.prod.sxb1.secureserver.net' (using password: YES)
